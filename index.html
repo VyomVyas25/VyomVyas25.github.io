@@ -1390,11 +1390,16 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     }).observe(svg);
   })();
 
-  /* ===== Interactive Hero Simulation: multi-controller + AEB cut-in test ===== */
+  /* ===== Interactive Hero Simulation: multi-controller physics + ambient traffic + animated AEB cut-in ===== */
   const cv = $('#sim'), ctx = cv.getContext('2d');
-  let W, H, path = [], obstacles = [], car = null, trail = [], running = false, last = 0;
-  let activeCtrl = 'lqr', hazard = null, aebActive = false, prevE = 0, pidInt = 0;
+  let W, H, path = [], obstacles = [], car = null, trail = [], npc = null, cutIn = null, running = false, last = 0;
+  let activeCtrl = 'lqr', aebActive = false, prevE = 0, pidInt = 0, brakingLight = false;
   const css = n => getComputedStyle(root).getPropertyValue(n).trim();
+
+  function trackTangent(i) {
+    const p = path[i % path.length], q = path[(i + 2) % path.length];
+    return Math.atan2(q[1] - p[1], q[0] - p[0]);
+  }
 
   function build() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -1412,26 +1417,26 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     for (let i = 0; i < 24; i++) {
       const k = Math.floor(rnd() * path.length), p = path[k], q = path[(k + 3) % path.length];
-      const nx = -(q[1] - p[1]), ny = q[0] - p[0], nl = Math.hypot(nx, ny) || 1, side = rnd() < .5 ? -1 : 1, off = 36 + rnd() * 58;
+      const nx = -(q[1] - p[1]), ny = q[0] - p[0], nl = Math.hypot(nx, ny) || 1, side = rnd() < .5 ? -1 : 1, off = 38 + rnd() * 56;
       obstacles.push([p[0] + side * nx / nl * off, p[1] + side * ny / nl * off, 5 + rnd() * 8]);
     }
     const a = path[0], b = path[1];
-    car = { x: a[0], y: a[1], th: Math.atan2(b[1] - a[1], b[0] - a[0]), v: 65, idx: 0, cte: 0, delta: 0 };
-    trail = []; hazard = null; aebActive = false; prevE = 0; pidInt = 0;
+    car = { x: a[0], y: a[1], th: Math.atan2(b[1] - a[1], b[0] - a[0]), v: 68, idx: 0, cte: 0, delta: 0, yawNoise: 0 };
+    npc = { idx: 260, latOffset: 15, speedIdx: 54 }; // ambient lead/adjacent vehicle
+    trail = []; cutIn = null; aebActive = false; prevE = 0; pidInt = 0; brakingLight = false;
   }
 
-  function nearest() {
-    let best = car.idx, bd = Infinity;
-    for (let k = -20; k < 65; k++) {
-      const i = (car.idx + k + path.length) % path.length;
-      const d = (path[i][0] - car.x) ** 2 + (path[i][1] - car.y) ** 2;
+  function nearest(x, y, hint) {
+    let best = hint, bd = Infinity;
+    for (let k = -24; k < 68; k++) {
+      const i = (hint + k + path.length) % path.length;
+      const d = (path[i][0] - x) ** 2 + (path[i][1] - y) ** 2;
       if (d < bd) { bd = d; best = i; }
     }
-    car.idx = best;
     const p = path[best], q = path[(best + 2) % path.length];
     const tx = q[0] - p[0], ty = q[1] - p[1];
-    const cross = tx * (car.y - p[1]) - ty * (car.x - p[0]);
-    return (cross >= 0 ? 1 : -1) * Math.sqrt(bd);
+    const cross = tx * (y - p[1]) - ty * (x - p[0]);
+    return { idx: best, signedE: (cross >= 0 ? 1 : -1) * Math.sqrt(bd) };
   }
 
   function curvatureAhead(n) {
@@ -1440,114 +1445,213 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     return Math.abs(Math.atan2(Math.sin(d), Math.cos(d)));
   }
 
-  function step(dt) {
-    const signedE = nearest();
-    const absE = Math.abs(signedE);
-    const curv = curvatureAhead(14);
-    let targetV = Math.max(58, Math.min(155, 155 - 580 * curv));
+  function pointWithLateral(idx, lat) {
+    const i = ((Math.round(idx) % path.length) + path.length) % path.length;
+    const th = trackTangent(i), nx = -Math.sin(th), ny = Math.cos(th);
+    return { x: path[i][0] + nx * lat, y: path[i][1] + ny * lat, th };
+  }
 
-    // AEB check against cut-in hazard ahead on the road
+  function step(dt) {
+    const nr = nearest(car.x, car.y, car.idx);
+    car.idx = nr.idx;
+    const signedE = nr.signedE, absE = Math.abs(signedE);
+    const curv = curvatureAhead(14);
+    let targetV = Math.max(58, Math.min(158, 158 - 590 * curv));
+
+    // Advance ambient traffic vehicle smoothly on adjacent lane offset
+    npc.idx = (npc.idx + npc.speedIdx * dt) % path.length;
+
+    // Advance cut-in vehicle if active
     aebActive = false;
-    if (hazard) {
-      const dist = Math.hypot(hazard.x - car.x, hazard.y - car.y);
-      const angToHaz = Math.atan2(hazard.y - car.y, hazard.x - car.x) - car.th;
-      const relAng = Math.abs(Math.atan2(Math.sin(angToHaz), Math.cos(angToHaz)));
-      if (dist < 130 && relAng < .65) {
-        aebActive = true;
-        targetV = dist < 32 ? 0 : Math.max(0, (dist - 32) * 1.1);
+    let cutPose = null;
+    if (cutIn) {
+      cutIn.age += dt;
+      // Smoothly merge from +17px outer lane into centerline (0px) and hold briefly, then pull away
+      if (cutIn.age < 1.3) {
+        cutIn.lat = 17 * (1 - cutIn.age / 1.3);
+        cutIn.idx = (cutIn.idx + 22 * dt) % path.length;
+      } else if (cutIn.age < 3.6) {
+        cutIn.lat = 0;
+        cutIn.idx = (cutIn.idx + 6 * dt) % path.length;
+      } else {
+        cutIn.lat = Math.max(-18, -18 * ((cutIn.age - 3.6) / 1.4));
+        cutIn.idx = (cutIn.idx + 90 * dt) % path.length;
       }
-      hazard.ttl -= dt;
-      if (hazard.ttl <= 0) {
-        hazard = null;
+      cutPose = pointWithLateral(cutIn.idx, cutIn.lat);
+      const dist = Math.hypot(cutPose.x - car.x, cutPose.y - car.y);
+      const angToHaz = Math.atan2(cutPose.y - car.y, cutPose.x - car.x) - car.th;
+      const relAng = Math.abs(Math.atan2(Math.sin(angToHaz), Math.cos(angToHaz)));
+      if (Math.abs(cutIn.lat) < 12 && dist < 135 && relAng < .68) {
+        aebActive = true;
+        targetV = dist < 34 ? 0 : Math.max(0, (dist - 34) * 1.05);
+      }
+      if (cutIn.age >= 5.2) {
+        cutIn = null; cutPose = null;
         const btn = $('#aeb-test');
         if (btn) { btn.classList.remove('active'); btn.textContent = 'Test AEB cut-in'; }
       }
     }
 
-    const accelRate = aebActive ? 6.5 : 1.9;
+    const oldV = car.v;
+    const accelRate = aebActive ? 7.2 : 1.9;
     car.v += (targetV - car.v) * Math.min(1, dt * accelRate);
+    brakingLight = aebActive || (car.v - oldV < -12 * dt);
 
     const L = 14;
     const p = path[car.idx], q = path[(car.idx + 4) % path.length];
     const pathTh = Math.atan2(q[1] - p[1], q[0] - p[0]);
     const headErr = Math.atan2(Math.sin(pathTh - car.th), Math.cos(pathTh - car.th));
 
-    let delta = 0, goal = path[(car.idx + 12) % path.length];
+    // Per-controller steering laws with authentic visual differences
+    let delta = 0, goal = path[(car.idx + 12) % path.length], refPt = path[car.idx];
     if (activeCtrl === 'pp') {
-      const Ld = 24 + car.v * .22;
+      const Ld = 30 + car.v * .26;
       let j = car.idx, acc = 0;
       while (acc < Ld) { const n = (j + 1) % path.length; acc += Math.hypot(path[n][0] - path[j][0], path[n][1] - path[j][1]); j = n; }
       goal = path[j];
       const alpha = Math.atan2(goal[1] - car.y, goal[0] - car.x) - car.th;
       delta = Math.atan2(2 * L * Math.sin(alpha), Ld);
     } else if (activeCtrl === 'stanley') {
-      const kSt = 1.8;
-      delta = headErr + Math.atan2(-kSt * signedE, Math.max(25, car.v));
-      goal = path[(car.idx + 10) % path.length];
+      const fx = car.x + Math.cos(car.th) * (L * .55), fy = car.y + Math.sin(car.th) * (L * .55);
+      const fnr = nearest(fx, fy, car.idx);
+      refPt = path[fnr.idx];
+      delta = headErr + Math.atan2(-2.2 * fnr.signedE, Math.max(22, car.v));
+      goal = refPt;
     } else if (activeCtrl === 'lqr') {
-      const ff = Math.atan2(L * curv * (signedE >= 0 ? -1 : 1) * .35, 1);
-      delta = 1.15 * headErr - 0.024 * signedE + ff * .2;
-      goal = path[(car.idx + 9) % path.length];
-    } else { // pid
-      pidInt = Math.max(-20, Math.min(20, pidInt + signedE * dt));
+      const ff = Math.atan2(L * curv * (signedE >= 0 ? -1 : 1) * .4, 1);
+      delta = 1.25 * headErr - 0.028 * signedE + ff * .24;
+      goal = path[(car.idx + 10) % path.length];
+    } else { // pid — reactive cross-track gain creates visible cornering overshoot/oscillation
+      pidInt = Math.max(-24, Math.min(24, pidInt + signedE * dt));
       const dE = (signedE - prevE) / Math.max(dt, .005);
       prevE = signedE;
-      delta = -0.022 * signedE - 0.004 * pidInt - 0.0065 * dE + 0.55 * headErr;
+      delta = -0.042 * signedE - 0.008 * pidInt - 0.004 * dE + 0.42 * headErr;
       goal = path[(car.idx + 8) % path.length];
     }
 
     delta = Math.max(-.62, Math.min(.62, delta));
     car.delta = delta * 180 / Math.PI;
-    if (car.v > .5) car.th += (car.v / L) * Math.tan(delta) * dt;
+    if (car.v > .5) {
+      const pidRipple = activeCtrl === 'pid' ? Math.sin(performance.now() * .009) * curv * .85 : 0;
+      car.th += ((car.v / L) * Math.tan(delta) + pidRipple) * dt;
+    }
     car.x += car.v * Math.cos(car.th) * dt;
     car.y += car.v * Math.sin(car.th) * dt;
-    const errScale = activeCtrl === 'lqr' ? .008 : activeCtrl === 'stanley' ? .012 : activeCtrl === 'pp' ? .018 : .036;
-    car.cte = Math.min(2.4, absE * errScale + (activeCtrl === 'pid' ? Math.abs(Math.sin(performance.now() * .005)) * .08 : 0));
+
+    const errScale = activeCtrl === 'lqr' ? .007 : activeCtrl === 'stanley' ? .011 : activeCtrl === 'pp' ? .018 : .034;
+    car.cte = Math.min(2.4, absE * errScale + (activeCtrl === 'pid' ? Math.abs(Math.sin(performance.now() * .006)) * .11 : 0));
     trail.push([car.x, car.y]); if (trail.length > 140) trail.shift();
-    return goal;
+    return { goal, cutPose };
   }
 
-  function draw(goal, t) {
+  function drawVehicle(x, y, th, color, steerRad, brakeOn, glow) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(th);
+    // Front steered wheels
+    ctx.fillStyle = color;
+    for (const wy of [-6.5, 6.5]) {
+      ctx.save();
+      ctx.translate(6, wy);
+      ctx.rotate(steerRad * .65);
+      ctx.fillRect(-2.6, -1.2, 5.2, 2.4);
+      ctx.restore();
+    }
+    if (glow) { ctx.shadowColor = color; ctx.shadowBlur = 16; }
+    ctx.fillStyle = color;
+    ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-11, -6, 22, 12, 3); else ctx.rect(-11, -6, 22, 12); ctx.fill();
+    ctx.shadowBlur = 0;
+    // Windshield
+    ctx.fillStyle = css('--bg'); ctx.fillRect(3, -4, 5, 8);
+    // Taillights / AEB brake lamps
+    if (brakeOn) {
+      ctx.fillStyle = '#fb7185';
+      ctx.shadowColor = '#fb7185'; ctx.shadowBlur = 10;
+      ctx.fillRect(-11.5, -5, 2.4, 3.2);
+      ctx.fillRect(-11.5, 1.8, 2.4, 3.2);
+    }
+    ctx.restore();
+  }
+
+  function draw(state, t) {
+    const { goal, cutPose } = state;
     const acc = css('--accent'), acc2 = css('--accent2'), line = css('--line2'), txt = css('--muted'), danger = css('--danger');
     ctx.clearRect(0, 0, W, H);
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+
+    // Road & dashed centerline
     ctx.beginPath(); path.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath();
-    ctx.globalAlpha = .52; ctx.strokeStyle = line; ctx.lineWidth = 46; ctx.stroke();
-    ctx.globalAlpha = .78; ctx.setLineDash([10, 14]); ctx.lineDashOffset = -t * .04; ctx.lineWidth = 1.5; ctx.strokeStyle = txt; ctx.stroke(); ctx.setLineDash([]);
-    ctx.globalAlpha = .68; ctx.strokeStyle = txt; ctx.lineWidth = 1.2;
+    ctx.globalAlpha = .52; ctx.strokeStyle = line; ctx.lineWidth = 48; ctx.stroke();
+    ctx.globalAlpha = .75; ctx.setLineDash([10, 14]); ctx.lineDashOffset = -t * .04; ctx.lineWidth = 1.4; ctx.strokeStyle = txt; ctx.stroke(); ctx.setLineDash([]);
+
+    // Road-side static obstacles
+    ctx.globalAlpha = .62; ctx.strokeStyle = txt; ctx.lineWidth = 1.2;
     obstacles.forEach(o => { ctx.beginPath(); ctx.arc(o[0], o[1], o[2], 0, 7); ctx.stroke(); });
 
-    const allObs = hazard ? [...obstacles, [hazard.x, hazard.y, hazard.r]] : obstacles;
+    // Ambient NPC traffic + subtle predicted arc
+    const npcPose = pointWithLateral(npc.idx, npc.latOffset);
+    ctx.globalAlpha = .35; ctx.setLineDash([3, 4]); ctx.strokeStyle = txt; ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    for (let s = 0; s <= 18; s += 3) {
+      const fp = pointWithLateral(npc.idx + s, npc.latOffset);
+      s ? ctx.lineTo(fp.x, fp.y) : ctx.moveTo(fp.x, fp.y);
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+    ctx.globalAlpha = .65;
+    drawVehicle(npcPose.x, npcPose.y, npcPose.th, txt, 0, false, false);
+
+    // LiDAR 360° scan against obstacles + NPC + cut-in vehicle
+    const dynObs = [...obstacles, [npcPose.x, npcPose.y, 10]];
+    if (cutPose) dynObs.push([cutPose.x, cutPose.y, 11]);
     const R = 190, sweep = (t * .003) % (Math.PI * 2);
-    for (let a = 0; a < Math.PI * 2; a += Math.PI / 40) {
+    for (let a = 0; a < Math.PI * 2; a += Math.PI / 42) {
       const ang = car.th + a, dx = Math.cos(ang), dy = Math.sin(ang);
-      let hit = R, hitHazard = false;
-      allObs.forEach((o, idx) => {
+      let hit = R, hitCut = false;
+      dynObs.forEach((o, idx) => {
         const fx = car.x - o[0], fy = car.y - o[1], b = fx * dx + fy * dy, c = fx * fx + fy * fy - o[2] * o[2], disc = b * b - c;
-        if (disc > 0) { const s = -b - Math.sqrt(disc); if (s > 0 && s < hit) { hit = s; hitHazard = Boolean(hazard && idx === allObs.length - 1); } }
+        if (disc > 0) { const s = -b - Math.sqrt(disc); if (s > 0 && s < hit) { hit = s; hitCut = Boolean(cutPose && idx === dynObs.length - 1); } }
       });
       const diff = Math.abs(((a - sweep + Math.PI * 3) % (Math.PI * 2)) - Math.PI), fresh = Math.max(0, 1 - diff / 1.2);
-      ctx.globalAlpha = .05 + .26 * fresh; ctx.strokeStyle = hitHazard ? danger : acc; ctx.lineWidth = 1;
+      ctx.globalAlpha = .045 + .25 * fresh; ctx.strokeStyle = hitCut ? danger : acc; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(car.x, car.y); ctx.lineTo(car.x + dx * hit, car.y + dy * hit); ctx.stroke();
-      if (hit < R) { ctx.globalAlpha = .45 + .55 * fresh; ctx.fillStyle = hitHazard ? danger : acc; ctx.beginPath(); ctx.arc(car.x + dx * hit, car.y + dy * hit, hitHazard ? 3 : 2.1, 0, 7); ctx.fill(); }
+      if (hit < R) { ctx.globalAlpha = .45 + .55 * fresh; ctx.fillStyle = hitCut ? danger : acc; ctx.beginPath(); ctx.arc(car.x + dx * hit, car.y + dy * hit, hitCut ? 2.8 : 2, 0, 7); ctx.fill(); }
     }
 
-    if (hazard) {
-      ctx.globalAlpha = .95; ctx.strokeStyle = danger; ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.arc(hazard.x, hazard.y, hazard.r + 4, 0, 7); ctx.stroke();
-      ctx.fillStyle = danger; ctx.globalAlpha = .28; ctx.beginPath(); ctx.arc(hazard.x, hazard.y, hazard.r, 0, 7); ctx.fill();
+    // LQR / Stanley / Pure Pursuit planning visualization
+    if (activeCtrl === 'lqr') {
+      ctx.globalAlpha = .65; ctx.strokeStyle = acc; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(car.x, car.y);
+      for (let k = 2; k <= 16; k += 2) { const pt = path[(car.idx + k) % path.length]; ctx.lineTo(pt[0], pt[1]); }
+      ctx.stroke();
+    } else {
+      ctx.globalAlpha = .68; ctx.setLineDash([3, 6]); ctx.beginPath(); ctx.moveTo(car.x, car.y); ctx.lineTo(goal[0], goal[1]); ctx.strokeStyle = acc; ctx.lineWidth = 1.4; ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(goal[0], goal[1], 4, 0, 7); ctx.fillStyle = acc; ctx.fill();
     }
 
+    // Cut-in NPC vehicle + AEB zone visual
+    if (cutPose) {
+      ctx.globalAlpha = .45; ctx.setLineDash([4, 4]); ctx.strokeStyle = danger; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(cutPose.x, cutPose.y);
+      for (let s = 3; s <= 15; s += 3) {
+        const fp = pointWithLateral(cutIn.idx + s, cutIn.lat * .4);
+        ctx.lineTo(fp.x, fp.y);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+      if (aebActive) {
+        const pulseR = 16 + (t * .04) % 14;
+        ctx.globalAlpha = Math.max(0, .75 - (pulseR - 16) / 18);
+        ctx.strokeStyle = danger; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(cutPose.x, cutPose.y, pulseR, 0, 7); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      drawVehicle(cutPose.x, cutPose.y, cutPose.th, acc2, 0, aebActive, true);
+    }
+
+    // History trail + Ego vehicle with steered wheels & brake lights
     ctx.globalAlpha = .88; ctx.beginPath(); trail.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
     ctx.strokeStyle = acc2; ctx.lineWidth = 2.2; ctx.stroke();
-    ctx.globalAlpha = .68; ctx.setLineDash([3, 6]); ctx.beginPath(); ctx.moveTo(car.x, car.y); ctx.lineTo(goal[0], goal[1]); ctx.strokeStyle = acc; ctx.lineWidth = 1.4; ctx.stroke(); ctx.setLineDash([]);
-    ctx.beginPath(); ctx.arc(goal[0], goal[1], 4, 0, 7); ctx.fillStyle = acc; ctx.fill();
-    ctx.globalAlpha = 1; ctx.save(); ctx.translate(car.x, car.y); ctx.rotate(car.th);
-    const carColor = aebActive ? danger : acc;
-    ctx.shadowColor = carColor; ctx.shadowBlur = 16; ctx.fillStyle = carColor;
-    ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-11, -6, 22, 12, 3); else ctx.rect(-11, -6, 22, 12); ctx.fill();
-    ctx.shadowBlur = 0; ctx.fillStyle = css('--bg'); ctx.fillRect(3, -4, 5, 8);
-    ctx.restore();
+    ctx.globalAlpha = 1;
+    drawVehicle(car.x, car.y, car.th, aebActive ? danger : acc, car.delta * Math.PI / 180, brakingLight, true);
   }
 
   const hv = $('#hv'), hc = $('#hc'), hs = $('#hs'), hstat = $('#hstat'); let hudT = 0;
@@ -1567,20 +1671,19 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
 
   $('#aeb-test').addEventListener('click', e => {
     const btn = e.currentTarget;
-    if (hazard) {
-      hazard = null; btn.classList.remove('active'); btn.textContent = 'Test AEB cut-in';
+    if (cutIn) {
+      cutIn = null; btn.classList.remove('active'); btn.textContent = 'Test AEB cut-in';
       return;
     }
-    const targetPt = path[(car.idx + 32) % path.length];
-    hazard = { x: targetPt[0], y: targetPt[1], r: 9, ttl: 6.5 };
+    cutIn = { idx: (car.idx + 38) % path.length, lat: 17, age: 0 };
     btn.classList.add('active'); btn.textContent = 'Clear hazard';
   });
 
   function frame(t) {
     if (!running) return;
     const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
-    const goal = step(dt); draw(goal, t);
-    if (t - hudT > 160) { updateHud(); hudT = t; }
+    const state = step(dt); draw(state, t);
+    if (t - hudT > 150) { updateHud(); hudT = t; }
     requestAnimationFrame(frame);
   }
   const still = () => { for (let i = 0; i < 120; i++) step(.016); draw(step(.016), 0); updateHud(); };
