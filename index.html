@@ -3,28 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vyom Vyas | ADAS & Robotics Engineer</title>
-<meta name="description" content="Vyom Vyas — ADAS developer and robotics engineer in Bangalore. Planning, control and scenario-based validation for autonomous driving; SLAM and state estimation built from scratch.">
+<title>Vyom Vyas | ADAS &amp; Robotics Engineer</title>
+<meta name="description" content="Vyom Vyas — ADAS developer and robotics engineer in Bangalore. Prediction, planning, control, and scenario-based validation for autonomous driving; SLAM and state estimation built from scratch.">
 <meta name="author" content="Vyom Vyas">
 <meta name="theme-color" content="#07090d">
 <link rel="canonical" href="https://vyomvyas25.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Vyom Vyas | ADAS & Robotics Engineer">
-<meta property="og:description" content="Planning, control and validation for autonomous driving. SLAM, state estimation and controllers built from first principles.">
+<meta property="og:title" content="Vyom Vyas | ADAS &amp; Robotics Engineer">
+<meta property="og:description" content="Prediction, planning, control and scenario-based validation for autonomous driving. SLAM, state estimation and controllers built from first principles.">
 <meta property="og:url" content="https://vyomvyas25.github.io/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://vyomvyas25.github.io/media/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vyom Vyas | ADAS &amp; Robotics Engineer">
+<meta name="twitter:description" content="Planning, control, SLAM &amp; SOTIF validation built from first principles.">
+<meta name="twitter:image" content="https://vyomvyas25.github.io/media/og-preview.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090d'/%3E%3Cpath d='M14 18l18 30 18-30' fill='none' stroke='%2322d3ee' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Vyom Vyas","jobTitle":"ADAS Developer","url":"https://vyomvyas25.github.io/","email":"mailto:vyom2512vyas@gmail.com","alumniOf":"Sardar Vallabhbhai National Institute of Technology, Surat","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"sameAs":["https://github.com/VyomVyas25","https://www.linkedin.com/in/vyom-vyas-b860772b8/"],"knowsAbout":["Autonomous Driving","ADAS","Motion Planning","Vehicle Control","SLAM","State Estimation","ROS 2","CARLA","SOTIF"]}
+{"@context":"https://schema.org","@type":"Person","name":"Vyom Vyas","jobTitle":"ADAS Developer","url":"https://vyomvyas25.github.io/","email":"mailto:vyom2512vyas@gmail.com","alumniOf":"Sardar Vallabhbhai National Institute of Technology, Surat","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"sameAs":["https://github.com/VyomVyas25","https://www.linkedin.com/in/vyom-vyas-b860772b8/"],"knowsAbout":["Autonomous Driving","ADAS","Motion Planning","Vehicle Control","SLAM","State Estimation","ROS 2","CARLA","SOTIF","PEGASUS"]}
 </script>
 <style>
 :root{
-  --bg:#07090d; --bg2:#0c1017; --panel:#0f141d; --line:#1a2230; --line2:#243044;
-  --text:#e6ebf2; --muted:#8b97a8; --dim:#5b6676;
-  --accent:#22d3ee; --accent2:#f59e0b; --ok:#34d399;
+  --bg:#07090d; --bg2:#0c1017; --panel:#0f141d; --panel2:#131a26; --line:#1a2230; --line2:#263246;
+  --text:#e6ebf2; --muted:#919dad; --dim:#647082;
+  --accent:#22d3ee; --accent2:#f59e0b; --ok:#34d399; --danger:#fb7185;
   --glow:rgba(34,211,238,.18);
   --radius:16px; --maxw:1160px;
   --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
@@ -34,106 +40,161 @@
 }
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
-    --bg:#f6f7f9; --bg2:#eef1f5; --panel:#ffffff; --line:#e2e7ee; --line2:#d3dae4;
-    --text:#0e1520; --muted:#4f5b6b; --dim:#7b8694;
-    --accent:#0891b2; --accent2:#d97706; --ok:#059669; --glow:rgba(8,145,178,.14);
+    --bg:#f6f7f9; --bg2:#eceff4; --panel:#ffffff; --panel2:#f9fafc; --line:#dfe5ed; --line2:#cdd6e2;
+    --text:#0e1520; --muted:#4b5768; --dim:#6c7888;
+    --accent:#0891b2; --accent2:#d97706; --ok:#059669; --danger:#e11d48; --glow:rgba(8,145,178,.14);
     color-scheme:light;
   }
 }
 :root[data-theme="light"]{
-  --bg:#f6f7f9; --bg2:#eef1f5; --panel:#ffffff; --line:#e2e7ee; --line2:#d3dae4;
-  --text:#0e1520; --muted:#4f5b6b; --dim:#7b8694;
-  --accent:#0891b2; --accent2:#d97706; --ok:#059669; --glow:rgba(8,145,178,.14);
+  --bg:#f6f7f9; --bg2:#eceff4; --panel:#ffffff; --panel2:#f9fafc; --line:#dfe5ed; --line2:#cdd6e2;
+  --text:#0e1520; --muted:#4b5768; --dim:#6c7888;
+  --accent:#0891b2; --accent2:#d97706; --ok:#059669; --danger:#e11d48; --glow:rgba(8,145,178,.14);
   color-scheme:light;
 }
 :root[data-theme="dark"]{color-scheme:dark}
+
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;overflow-x:hidden;transition:background .3s,color .3s}
 a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
 img,svg,canvas{display:block}
 ::selection{background:var(--accent);color:var(--bg)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 @media (max-width:600px){.wrap{padding:0 16px}}
 
+.skip-link{position:fixed;left:16px;top:-60px;z-index:200;background:var(--accent);color:#04121a;font-weight:600;font-size:14px;padding:10px 16px;border-radius:10px;transition:top .2s}
+.skip-link:focus{top:14px}
+
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:56px 56px;opacity:.35;
+  background-size:56px 56px;opacity:.34;
   mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
   -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
 .cursor-glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;
   background:radial-gradient(circle,var(--glow),transparent 65%);transform:translate(-50%,-50%);left:-999px;top:-999px}
 @media (hover:none){.cursor-glow{display:none}}
 
+/* scroll progress */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--accent2));pointer-events:none}
+
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.nav.scrolled{background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
-.logo{font-family:var(--mono);font-weight:500;font-size:15px;letter-spacing:.5px;display:flex;align-items:center;gap:10px}
-.logo-mark{width:28px;height:28px;border-radius:8px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--accent);font-size:13px}
+.logo{font-family:var(--mono);font-weight:500;font-size:15px;letter-spacing:.5px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-mark{width:28px;height:28px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);display:grid;place-items:center;color:var(--accent);font-size:13px;font-weight:600}
 .links{display:flex;gap:4px;list-style:none}
 .links a{font-size:14px;color:var(--muted);padding:8px 12px;border-radius:8px;transition:color .2s,background .2s}
 .links a:hover,.links a.active{color:var(--text);background:var(--bg2)}
-.nav-right{display:flex;align-items:center;gap:8px}
-.otw{font-family:var(--mono);font-size:11.5px;letter-spacing:1px;color:var(--ok);display:flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);border-radius:999px;white-space:nowrap}
+.links .mob-otw{display:none}
+.nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.otw{font-family:var(--mono);font-size:11.5px;letter-spacing:.9px;color:var(--ok);display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);border-radius:999px;white-space:nowrap;background:color-mix(in srgb,var(--ok) 6%,transparent)}
 .otw::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
-.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 70%,transparent);color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:.2s}
 .icon-btn:hover{color:var(--text);border-color:var(--line2)}
 .menu-btn{display:none}
 @media (max-width:980px){
-  .links{position:fixed;top:68px;left:0;right:0;flex-direction:column;gap:0;padding:8px 16px 16px;background:var(--bg);border-bottom:1px solid var(--line);
-    transform:translateY(-8px);opacity:0;pointer-events:none;transition:.25s}
+  .links{position:fixed;top:68px;left:0;right:0;flex-direction:column;gap:2px;padding:10px 16px 18px;background:var(--bg);border-bottom:1px solid var(--line);
+    transform:translateY(-8px);opacity:0;pointer-events:none;transition:.22s ease}
   .links.open{transform:none;opacity:1;pointer-events:auto}
   .links a{display:block;padding:12px}
+  .links .mob-otw{display:block;padding-top:10px;margin-top:6px;border-top:1px solid var(--line)}
+  .links .mob-otw .otw{width:100%;justify-content:center;padding:9px 12px}
   .menu-btn{display:grid}
 }
-@media (max-width:420px){.otw{display:none}}
+@media (max-width:500px){.nav-right .otw{display:none}}
 
 /* hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 80px;overflow:hidden}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 42px;overflow:hidden}
 #sim{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 80%,transparent) 40%,transparent 72%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
-@media (max-width:860px){.hero::after{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 45%,transparent) 0%,color-mix(in srgb,var(--bg) 88%,transparent) 55%,var(--bg) 100%)}}
-.hero-inner{max-width:640px}
-.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:22px}
-.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,6.4vw,76px);line-height:1.03;letter-spacing:-2px}
+  background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 86%,transparent) 42%,transparent 74%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
+@media (max-width:860px){
+  .hero{justify-content:flex-end;padding:86px 0 28px}
+  .hero::after{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 35%,transparent) 0%,color-mix(in srgb,var(--bg) 86%,transparent) 48%,var(--bg) 96%)}
+}
+.hero-inner{max-width:620px;position:relative;z-index:1}
+.h-anim{animation:heroRise .75s cubic-bezier(.2,.7,.2,1) both}
+.h-anim:nth-child(2){animation-delay:.07s}
+.h-anim:nth-child(3){animation-delay:.14s}
+.h-anim:nth-child(4){animation-delay:.21s}
+.h-anim:nth-child(5){animation-delay:.28s}
+@keyframes heroRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent);display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:18px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);flex-shrink:0}
+.eyebrow .mob-avail{display:none;color:var(--ok);padding:2px 8px;border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);border-radius:999px;font-size:10.5px;letter-spacing:.9px}
+@media (max-width:500px){.eyebrow .mob-avail{display:inline-flex;align-items:center;gap:5px}.eyebrow .mob-avail::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ok)}}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,6vw,72px);line-height:1.03;letter-spacing:-2px}
 h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{margin-top:22px;font-size:clamp(16px,1.6vw,18.5px);color:var(--muted);max-width:560px}
+.lede{margin-top:20px;font-size:clamp(15.5px,1.55vw,18px);color:var(--muted);max-width:550px}
 .lede strong{color:var(--text);font-weight:600}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid var(--line2);transition:transform .2s,background .2s,border-color .2s,box-shadow .2s,color .2s}
+
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid var(--line2);transition:transform .2s,background .2s,border-color .2s,box-shadow .2s,color .2s;cursor:pointer}
 .btn-primary{background:var(--accent);color:#04121a;border-color:transparent;box-shadow:0 8px 30px -10px var(--accent)}
-.btn-primary:hover{box-shadow:0 12px 40px -8px var(--accent)}
-.btn-ghost{background:color-mix(in srgb,var(--panel) 60%,transparent)}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
-.hud{margin-top:42px;display:inline-flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--mono);font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:color-mix(in srgb,var(--panel) 70%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.hud b{color:var(--text);font-weight:500}
-.hud .ok{color:var(--ok)}
-.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:8px}
-.scroll-cue i{width:1px;height:34px;background:linear-gradient(var(--accent),transparent);animation:cue 2s ease-in-out infinite;transform-origin:top}
+.btn-primary:hover{box-shadow:0 12px 40px -8px var(--accent);transform:translateY(-1px)}
+.btn-ghost{background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+@media (max-width:520px){
+  .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cta .btn-primary{grid-column:1 / -1}
+}
+
+/* interactive hero HUD */
+.hud-box{margin-top:28px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 14px;display:grid;gap:10px;max-width:560px}
+.hud-telemetry{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.hud-telemetry b{color:var(--text);font-weight:500}
+.hud-telemetry .status{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.hud-telemetry .status.ok{color:var(--ok)}
+.hud-telemetry .status.aeb{color:var(--danger);font-weight:600}
+.hud-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:9px;border-top:1px dashed var(--line2)}
+.hud-lbl{font-family:var(--mono);font-size:11px;color:var(--dim);margin-right:2px}
+.sim-pill{font-family:var(--mono);font-size:11.5px;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.18s}
+.sim-pill:hover{color:var(--text);border-color:var(--line2)}
+.sim-pill.on{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.sim-pill.aeb-btn{margin-left:auto;border-color:color-mix(in srgb,var(--accent2) 45%,transparent);color:var(--accent2)}
+.sim-pill.aeb-btn.active{background:color-mix(in srgb,var(--danger) 16%,transparent);border-color:var(--danger);color:var(--danger)}
+@media (max-width:520px){
+  .hud-telemetry .status{margin-left:0}
+  .sim-pill.aeb-btn{margin-left:0}
+}
+
+.scroll-cue{margin-top:26px;align-self:center;font-family:var(--mono);font-size:10.5px;letter-spacing:2px;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-cue i{width:1px;height:24px;background:linear-gradient(var(--accent),transparent);animation:cue 2s ease-in-out infinite;transform-origin:top}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);opacity:0}}
+@media (max-width:860px){.scroll-cue{display:none}}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.stat{background:var(--panel);padding:26px 22px}
-.stat .n{font-family:var(--display);font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-1px;white-space:nowrap}
+.stat{background:var(--panel);padding:24px 20px}
+.stat .n{font-family:var(--display);font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-1px;white-space:nowrap}
 .stat .n small{font-size:.5em;color:var(--muted);font-weight:500;margin-left:3px}
-.stat .l{font-size:13.5px;color:var(--muted);margin-top:4px}
+.stat .n .arrow{font-size:.65em;color:var(--accent);margin:0 5px;vertical-align:1px}
+.stat .l{font-size:13.5px;color:var(--muted);margin-top:5px}
 @media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
 
-section{padding:110px 0}
-@media (max-width:600px){section{padding:76px 0}}
-.kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
-h2{font-family:var(--display);font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-1.2px;font-weight:700}
-.sub{color:var(--muted);margin-top:14px;max-width:620px}
-.head{margin-bottom:48px}
+section{padding:104px 0}
+@media (max-width:600px){section{padding:72px 0}}
+.kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h2{font-family:var(--display);font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-1.2px;font-weight:700}
+.sub{color:var(--muted);margin-top:12px;max-width:620px}
+.head{margin-bottom:44px}
+
+/* marquee */
+.marquee{margin-top:48px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;width:max-content;animation:marq 52s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{font-family:var(--mono);font-size:13px;letter-spacing:1px;color:var(--dim);white-space:nowrap;display:inline-flex;align-items:center}
+.marquee span::after{content:"";width:5px;height:5px;margin:0 26px;border-radius:50%;background:var(--accent);opacity:.55}
+@keyframes marq{to{transform:translateX(-50%)}}
 
 /* about */
-.about{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
 .quote{font-family:var(--display);font-size:clamp(22px,2.4vw,28px);line-height:1.35;letter-spacing:-.4px;font-weight:500}
 .quote em{font-style:normal;color:var(--accent)}
 .about p{color:var(--muted);margin-top:18px}
@@ -143,14 +204,43 @@ h2{font-family:var(--display);font-size:clamp(30px,4vw,46px);line-height:1.1;let
 .fact:last-child{border:0}
 .fact span{color:var(--muted)}
 .fact b{font-weight:500;text-align:right}
-@media (max-width:860px){.about{grid-template-columns:1fr;gap:32px}}
+@media (max-width:860px){.about{grid-template-columns:1fr;gap:30px}}
+
+/* interactive AD loop diagram */
+.pipe-wrap{grid-column:1/-1;margin-top:12px}
+.pipe-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:16px}
+.pipe-cap{color:var(--muted);font-size:14.5px;margin:0}
+.pipe-hint{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;list-style:none}
+.pnode{position:relative}
+.pnode-btn{width:100%;height:100%;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 14px;cursor:pointer;transition:border-color .22s,box-shadow .22s,transform .22s}
+.pnode-btn:hover{border-color:var(--line2);transform:translateY(-2px)}
+.pnode.active .pnode-btn{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent),0 12px 30px -14px var(--accent);background:var(--panel2)}
+.pnode-btn svg{width:24px;height:24px;color:var(--accent);margin-bottom:10px}
+.pnode-btn b{display:block;font-family:var(--display);font-weight:600;font-size:15.5px}
+.pnode-btn span{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:3px;line-height:1.45}
+.pnode:not(:last-child)::after{content:"";position:absolute;top:50%;right:-15px;width:16px;height:2px;background:var(--line2);pointer-events:none}
+.pnode.active:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 3px);right:-12px;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);z-index:1;pointer-events:none}
+@media (max-width:860px){.pipe{grid-template-columns:repeat(3,1fr)}.pnode:nth-child(3n)::after,.pnode:nth-child(3n)::before{display:none}}
+@media (max-width:480px){.pipe{grid-template-columns:repeat(2,1fr);gap:12px}.pnode:nth-child(3n)::after,.pnode:nth-child(3n)::before{display:block}.pnode:nth-child(2n)::after,.pnode:nth-child(2n)::before{display:none}}
+
+.pipe-detail{margin-top:16px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;background:var(--panel);padding:18px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px}
+.pipe-detail-main{flex:1 1 420px}
+.pipe-detail-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.pipe-detail-stage{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent)}
+.pipe-detail p{color:var(--muted);font-size:14.5px;margin:0}
+.pipe-detail-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pipe-detail-go{font-family:var(--mono);font-size:12.5px;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);padding:8px 12px;border-radius:10px;white-space:nowrap;transition:.2s}
+.pipe-detail-go:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 
 /* timeline */
 .timeline{position:relative;padding-left:28px}
 .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.job{position:relative;padding-bottom:44px}
+.rail{position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent2));transform-origin:top;transform:scaleY(var(--p,1));box-shadow:0 0 12px color-mix(in srgb,var(--accent) 60%,transparent)}
+.job{position:relative;padding-bottom:42px}
 .job:last-child{padding-bottom:0}
-.job::before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 5px var(--bg)}
+.job::before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 5px var(--bg);transition:background .4s,box-shadow .4s;z-index:1}
+.job.lit::before{background:var(--accent);box-shadow:0 0 0 5px var(--bg),0 0 18px var(--accent)}
 .job-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;align-items:baseline}
 .job h3{font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-.3px}
 .job .org{color:var(--accent)}
@@ -163,57 +253,104 @@ h2{font-family:var(--display);font-size:clamp(30px,4vw,46px);line-height:1.1;let
 
 /* projects */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.filter{font-size:13.5px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.2s;font-family:var(--sans)}
+.filter{font-size:13.5px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.2s;font-family:var(--sans);display:inline-flex;align-items:center;gap:7px}
+.filter .cnt{font-family:var(--mono);font-size:11px;opacity:.75}
 .filter:hover{color:var(--text);border-color:var(--line2)}
 .filter.on{background:var(--text);color:var(--bg);border-color:var(--text)}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 @media (max-width:860px){.grid{grid-template-columns:1fr}}
-.card{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:26px;display:flex;flex-direction:column;transition:border-color .25s,transform .25s;overflow:hidden}
+
+.card{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:24px;display:flex;flex-direction:column;transition:border-color .25s,box-shadow .25s;overflow:hidden}
 .card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
-  background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),var(--glow),transparent 45%)}
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),var(--glow),transparent 45%)}
 .card:hover{border-color:var(--line2)}
 .card:hover::before{opacity:1}
 .card.hide{display:none}
-.media{margin:-26px -26px 22px;border-bottom:1px solid var(--line);background:#0b0f15;aspect-ratio:16/9;overflow:hidden;position:relative}
-.media.two{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);aspect-ratio:auto}
-.media.two>*{aspect-ratio:16/10;background:#0b0f15}
-.media img,.media video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.media img.contain{object-fit:contain;background:#fff}
-.card:hover .media img,.card:hover .media video{transform:scale(1.03)}
-.media .badge{position:absolute;left:12px;top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:1px;color:#fff;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);padding:4px 8px;border-radius:6px;pointer-events:none}
-@media (max-width:600px){.media.two{grid-template-columns:1fr}}
+.card.feature{grid-column:span 2}
+.grid.filtered{align-items:start}
+.grid.filtered .card.feature{grid-column:auto}
+@media (max-width:860px){.card.feature{grid-column:auto}}
+
+/* media frame with clean non-overlapping bar */
+.media-shell{margin:-24px -24px 20px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.media-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel2);font-family:var(--mono);font-size:11px;letter-spacing:.9px;color:var(--muted)}
+.media-bar .m-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.media-btn{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.18s;white-space:nowrap;flex-shrink:0}
+.media-btn:hover{color:var(--accent);border-color:var(--accent)}
+
+.media{aspect-ratio:16/9;overflow:hidden;position:relative;background:#0b0f15}
+.media.two{display:grid;grid-template-columns:1.08fr .92fr;gap:1px;background:var(--line);aspect-ratio:auto}
+.media.two>*{min-height:260px;position:relative}
+.media.two>div:first-child{background:#0b0f15}
+.media img,.media video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.media img.contain{object-fit:contain;padding:8px}
+.media img.plot-adapt{background:#fff}
+:root:not([data-theme="light"]) .media img.plot-adapt{filter:invert(.925) hue-rotate(180deg) saturate(1.15) contrast(1.06);background:#fff}
+:root:not([data-theme="light"]) .media .plot-bg{background:#121720}
+:root[data-theme="light"] .media .plot-bg{background:#ffffff}
+.card:hover .media video{transform:scale(1.015)}
+.media-zoom{cursor:zoom-in}
+.grid.filtered .media.two{grid-template-columns:1fr}
+.grid.filtered .media.two>*{min-height:auto}
+.grid.filtered .media.two>div:first-child{aspect-ratio:16/9}
+@media (max-width:720px){.media.two{grid-template-columns:1fr}.media.two>*{min-height:auto}.media.two>div:first-child{aspect-ratio:16/9}}
+
+/* interactive CARLA benchmark panel */
+.bench{background:var(--panel);padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.bench-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.bench-tabs{display:flex;flex-wrap:wrap;gap:4px}
+.btab{font-family:var(--mono);font-size:10.5px;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.16s}
+.btab.on{background:color-mix(in srgb,var(--accent) 14%,transparent);border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent)}
+.bench-mode{display:flex;gap:4px}
+.bench-sub{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.bench-bars{display:grid;gap:9px;margin:2px 0}
+.brow{display:grid;grid-template-columns:90px 1fr 64px;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px}
+.brow-lbl{color:var(--text);display:flex;align-items:center;gap:6px}
+.brow-lbl.best{color:var(--accent);font-weight:600}
+.btrack{height:9px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.bfill{height:100%;border-radius:999px;transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.bfill.lqr{background:var(--accent)}
+.bfill.stanley{background:#38bdf8}
+.bfill.pp{background:var(--accent2)}
+.bfill.pid{background:var(--danger)}
+.brow-val{text-align:right;color:var(--muted);white-space:nowrap}
+.brow-val.best{color:var(--accent);font-weight:600}
+.bench-note{font-size:12px;color:var(--muted);line-height:1.45;border-top:1px dashed var(--line);padding-top:8px}
+
 .card .cat{font-family:var(--mono);font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent2)}
 .card h3{font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-.3px;margin-top:8px}
 .card p{color:var(--muted);margin-top:10px;font-size:15px}
-.metric{display:flex;gap:14px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line2)}
-.metric div{flex:1}
-.metric b{display:block;font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.5px}
-.metric span{font-size:12.5px;color:var(--dim)}
-.card .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:auto;padding-top:18px}
+.metric{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px 14px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line2)}
+.metric b{display:block;font-family:var(--display);font-size:19.5px;font-weight:700;letter-spacing:-.4px}
+.metric span{font-size:12.5px;color:var(--dim);display:block;line-height:1.35;margin-top:2px}
+.card .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:18px}
 .card .foot .tags{margin-top:0}
-.card .go{font-size:14px;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.card-links{display:flex;align-items:center;gap:14px;margin-left:auto}
+.case-btn{font-family:var(--mono);font-size:12px;padding:6px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);cursor:pointer;transition:.18s}
+.case-btn:hover{border-color:var(--accent);color:var(--accent)}
+.card .go{font-size:14px;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .card .go svg{transition:transform .2s}
-.card:hover .go svg{transform:translate(3px,-3px)}
-.card.feature{grid-column:span 2}
-@media (max-width:860px){.card.feature{grid-column:auto}}
+.card .go:hover svg{transform:translate(2px,-2px)}
 
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media (max-width:860px){.skills{grid-template-columns:1fr}}
-.skill{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--panel)}
+.skill{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--panel);transition:border-color .2s}
+.skill:hover{border-color:var(--line2)}
 .skill h4{font-family:var(--display);font-size:16.5px;font-weight:600;display:flex;align-items:center;gap:10px}
-.skill h4 i{width:8px;height:8px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+.skill h4 i{width:8px;height:8px;border-radius:2px;background:var(--accent);transform:rotate(45deg);flex-shrink:0}
 
 /* achievements */
 .awards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 @media (max-width:860px){.awards{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:480px){.awards{grid-template-columns:1fr}}
-.award{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--panel)}
+.award{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--panel);display:flex;flex-direction:column}
 .award .rank{font-family:var(--display);font-size:40px;font-weight:700;letter-spacing:-1.5px;line-height:1}
-.award .rank.gold{background:linear-gradient(90deg,var(--accent2),#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.award .rank.gold{background:linear-gradient(100deg,var(--accent2) 20%,#fde68a 40%,#fff7d6 50%,#fde68a 60%,var(--accent2) 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
 .award h4{margin-top:12px;font-weight:600;font-size:15.5px}
 .award p{color:var(--muted);font-size:13.5px;margin-top:4px}
-.award a{display:inline-block;margin-top:12px;font-size:13px;color:var(--accent);font-weight:500}
+.award a{display:inline-block;margin-top:auto;padding-top:12px;font-size:13px;color:var(--accent);font-weight:500}
 .edu{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--panel);margin-top:18px}
 .edu h3{font-family:var(--display);font-size:20px;font-weight:600}
 .edu p{color:var(--muted)}
@@ -222,85 +359,72 @@ h2{font-family:var(--display);font-size:clamp(30px,4vw,46px);line-height:1.1;let
 .edu .gpa.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
 
 /* contact */
-.contact{border:1px solid var(--line);border-radius:24px;padding:clamp(28px,5vw,60px);background:
-  radial-gradient(600px circle at 100% 0%,var(--glow),transparent 60%),var(--panel);display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.contact{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:clamp(28px,5vw,56px);background:
+  radial-gradient(600px circle at 100% 0%,var(--glow),transparent 60%),var(--panel);display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 @media (max-width:860px){.contact{grid-template-columns:1fr}}
-.contact h2{font-size:clamp(30px,4.4vw,50px)}
-.clinks{display:grid;gap:10px}
-.clink{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);transition:.2s;cursor:pointer;font-family:var(--sans);font-size:15px;color:var(--text);text-align:left;width:100%;min-width:0}
-.clink:hover{border-color:var(--accent);transform:translateX(4px)}
-.clink span{color:var(--muted);font-size:13px;flex-shrink:0}
-.clink .em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:500;transition:.3s;pointer-events:none;z-index:60}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-footer{padding:40px 0 50px;color:var(--dim);font-size:13.5px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:28px}
-footer .mono{font-family:var(--mono);font-size:12px}
-
-/* scroll progress */
-.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--accent2));pointer-events:none}
-
-/* tech marquee */
-.marquee{margin-top:56px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.marquee .track{display:flex;width:max-content;animation:marq 52s linear infinite}
-.marquee:hover .track{animation-play-state:paused}
-.marquee span{font-family:var(--mono);font-size:13px;letter-spacing:1px;color:var(--dim);white-space:nowrap;display:inline-flex;align-items:center}
-.marquee span::after{content:"";width:5px;height:5px;margin:0 26px;border-radius:50%;background:var(--accent);opacity:.55}
-@keyframes marq{to{transform:translateX(-50%)}}
-
-/* AD loop diagram */
-.pipe-wrap{grid-column:1/-1;margin-top:8px}
-.pipe-cap{color:var(--muted);font-size:14.5px;margin:-4px 0 18px}
-.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;list-style:none}
-.pnode{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 14px;animation:lit 7.2s ease-in-out infinite;animation-delay:calc(var(--i) * 1.2s)}
-.pnode svg{width:26px;height:26px;color:var(--accent);margin-bottom:10px}
-.pnode b{display:block;font-family:var(--display);font-weight:600;font-size:15.5px}
-.pnode span{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:3px;line-height:1.45}
-.pnode:not(:last-child)::after{content:"";position:absolute;top:50%;right:-15px;width:16px;height:2px;background:var(--line2)}
-.pnode:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 2px);right:-14px;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);opacity:0;z-index:1;animation:hop 7.2s linear infinite;animation-delay:calc(var(--i) * 1.2s + .9s)}
-@keyframes lit{0%,22%,100%{border-color:var(--line);box-shadow:none}6%,14%{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent),0 10px 30px -12px var(--accent)}}
-@keyframes hop{0%{opacity:0;transform:translateX(0)}1%{opacity:1}6%{opacity:1;transform:translateX(10px)}7%,100%{opacity:0;transform:translateX(10px)}}
-@media (max-width:860px){.pipe{grid-template-columns:repeat(3,1fr)}.pnode:nth-child(3n)::after,.pnode:nth-child(3n)::before{display:none}}
-@media (max-width:480px){.pipe{grid-template-columns:repeat(2,1fr);gap:12px}.pnode:nth-child(3n)::after,.pnode:nth-child(3n)::before{display:block}.pnode:nth-child(2n)::after,.pnode:nth-child(2n)::before{display:none}}
-
-/* timeline rail that fills as you scroll */
-.rail{position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent2));transform-origin:top;transform:scaleY(var(--p,1));box-shadow:0 0 12px color-mix(in srgb,var(--accent) 60%,transparent)}
-.job::before{transition:background .4s,box-shadow .4s;z-index:1}
-.job.lit::before{background:var(--accent);box-shadow:0 0 0 5px var(--bg),0 0 18px var(--accent)}
-
-/* headings: words slide up */
-.js .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
-.js .split .w>span{display:inline-block;transform:translateY(110%);animation:failsafe 0s 3.5s forwards}
-.js .in .split .w>span{transform:none;transition:transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d) * 60ms);animation:none}
-
-/* illustrated card media */
-.media svg{width:100%;height:100%;display:block}
-
-/* gold shine */
-.award .rank.gold{background:linear-gradient(100deg,var(--accent2) 20%,#fde68a 40%,#fff7d6 50%,#fde68a 60%,var(--accent2) 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 4.5s ease-in-out infinite}
-@keyframes shine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
-
-/* contact orbit */
-.contact{position:relative;overflow:hidden}
 .contact>*{position:relative;z-index:1}
 .contact>.orbit{position:absolute;z-index:0;right:-150px;top:-150px;width:340px;height:340px;opacity:.75;pointer-events:none}
 @media (max-width:860px){.contact>.orbit{width:260px;height:260px;right:-120px;top:-120px;opacity:.45}}
 .orbit .sat{transform-origin:170px 170px;animation:spin 16s linear infinite}
 .orbit .sat2{transform-origin:170px 170px;animation:spin 28s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
+.contact h2{font-size:clamp(30px,4.2vw,48px)}
+.clinks{display:grid;gap:10px}
+.clink{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);transition:.2s;cursor:pointer;font-family:var(--sans);font-size:15px;color:var(--text);text-align:left;width:100%;min-width:0}
+.clink:hover{border-color:var(--accent);transform:translateX(4px)}
+.clink span{color:var(--muted);font-size:13px;flex-shrink:0}
+.clink .em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-size:15px}
+.clink.copied{border-color:var(--ok)}
+.clink.copied .copy-state{color:var(--ok);font-weight:600}
 
-/* reveal: hidden only while JS animates it; a CSS timer guarantees it shows even if scripts fail */
-.js .reveal{opacity:0;transform:translateY(24px);animation:failsafe 0s 3.5s forwards}
-.js .reveal.in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);animation:none}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:500;transition:.3s;pointer-events:none;z-index:90}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer{padding:38px 0 48px;color:var(--dim);font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:26px}
+footer .mono{font-family:var(--mono);font-size:12px}
+footer .top-link{font-family:var(--mono);font-size:12px;color:var(--muted)}
+footer .top-link:hover{color:var(--accent)}
+
+/* headings & reveal */
+.js .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.js .split .w>span{display:inline-block;transform:translateY(110%);animation:failsafe 0s 3.5s forwards}
+.js .in .split .w>span{transform:none;transition:transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d) * 55ms);animation:none}
+.js .reveal{opacity:0;transform:translateY(22px);animation:failsafe 0s 3.5s forwards}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);animation:none}
 @keyframes failsafe{to{opacity:1;transform:none}}
-/* once the observer is running, let reveals wait for scroll instead of the 3.5 s timer */
 .js.io .reveal:not(.in),.js.io .split .w>span{animation:none}
+
+/* modals: case study drawer & media lightbox */
+.modal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(4,7,12,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop.open{display:flex}
+.drawer{width:min(760px,100%);max-height:90svh;overflow-y:auto;background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.drawer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.drawer-kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--accent2)}
+.drawer-head h3{font-family:var(--display);font-size:clamp(22px,3vw,28px);font-weight:700;margin-top:6px}
+.drawer-close{width:36px;height:36px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.drawer-close:hover{border-color:var(--accent);color:var(--accent)}
+.drawer-sec{margin-top:20px}
+.drawer-sec h4{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent);margin-bottom:8px}
+.drawer-sec p,.drawer-sec li{color:var(--muted);font-size:15px;line-height:1.65}
+.drawer-sec ul{list-style:none;display:grid;gap:7px}
+.drawer-sec li{padding-left:16px;position:relative}
+.drawer-sec li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:2px;background:var(--accent)}
+.arch-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-family:var(--mono);font-size:12px}
+.arch-node{padding:6px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--text)}
+.arch-arr{color:var(--accent)}
+.drawer-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+
+.lightbox-box{width:min(1040px,100%);max-height:92svh;background:var(--panel);border:1px solid var(--line2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.lightbox-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.lightbox-stage{padding:16px;display:grid;place-items:center;overflow:auto;background:var(--bg2)}
+.lightbox-stage img,.lightbox-stage video{max-width:100%;max-height:74svh;border-radius:10px;object-fit:contain}
+:root:not([data-theme="light"]) .lightbox-stage img.plot-adapt{filter:invert(.925) hue-rotate(180deg) saturate(1.15) contrast(1.06)}
+
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  .js .reveal{opacity:1;transform:none;animation:none}
-  .scroll-cue i,.otw::before{animation:none}
-  .marquee .track,.pnode,.pnode::before,.orbit .sat,.orbit .sat2,.award .rank.gold{animation:none}
+  .h-anim,.js .reveal{opacity:1;transform:none;animation:none}
+  .scroll-cue i,.otw::before,.marquee .track,.orbit .sat,.orbit .sat2,.award .rank.gold{animation:none}
 }
 </style>
 </head>
@@ -309,6 +433,7 @@ footer .mono{font-family:var(--mono);font-size:12px}
 document.documentElement.classList.add('js');
 try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
 </script>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <div class="cursor-glow" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"></div>
 
@@ -322,25 +447,26 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
       <li><a href="#skills">Skills</a></li>
       <li><a href="#achievements">Achievements</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li class="mob-otw"><a href="#contact" class="otw">OPEN TO WORK</a></li>
     </ul>
     <div class="nav-right">
       <a href="#contact" class="otw">OPEN TO WORK</a>
-      <button class="icon-btn" id="theme" aria-label="Toggle colour theme">
+      <button class="icon-btn" id="theme" aria-label="Toggle colour theme" aria-pressed="false">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <button class="icon-btn menu-btn" id="menu" aria-label="Open menu" aria-expanded="false">
+      <button class="icon-btn menu-btn" id="menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="links">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
 </header>
 
-<main id="top">
-<section class="hero" aria-label="Introduction">
+<main id="main-content">
+<section class="hero" id="top" aria-label="Introduction">
   <canvas id="sim" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-inner">
-      <div class="eyebrow h-anim"><span class="dot"></span>ADAS Developer · Robotics · Bangalore</div>
+      <div class="eyebrow h-anim"><span class="dot"></span><span>ADAS Developer · Robotics · Bangalore</span><span class="mob-avail">Open to work</span></div>
       <h1 class="h-anim">I build machines that <span class="grad">perceive, plan &amp; drive.</span></h1>
       <p class="lede h-anim">ADAS Developer at <strong>PEM Technologies</strong>, working on <strong>prediction, planning and control</strong> for an autonomous driving stack and the <strong>scenario-based validation</strong> around it. NIT Surat EE graduate who builds SLAM, estimators and controllers <strong>from scratch</strong>, because I like knowing why things work.</p>
       <div class="cta h-anim">
@@ -350,11 +476,21 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
         <a class="btn btn-ghost magnetic" href="#contact">Contact</a>
       </div>
-      <div class="hud h-anim" aria-label="Live simulation readout">
-        <span>v <b id="hv">0</b> km/h</span>
-        <span>cte <b id="hc">0.00</b> m</span>
-        <span>ctrl <b>pure&nbsp;pursuit</b></span>
-        <span class="ok">● tracking</span>
+      <div class="hud-box h-anim" aria-label="Interactive simulation controller and telemetry">
+        <div class="hud-telemetry">
+          <span>v <b id="hv">0</b> km/h</span>
+          <span>cte <b id="hc">0.00</b> m</span>
+          <span>δ <b id="hs">0.0</b>°</span>
+          <span class="status ok" id="hstat">● tracking</span>
+        </div>
+        <div class="hud-controls">
+          <span class="hud-lbl">ctrl:</span>
+          <button type="button" class="sim-pill on" data-ctrl="lqr">LQR</button>
+          <button type="button" class="sim-pill" data-ctrl="stanley">Stanley</button>
+          <button type="button" class="sim-pill" data-ctrl="pp">Pure Pursuit</button>
+          <button type="button" class="sim-pill" data-ctrl="pid">PID</button>
+          <button type="button" class="sim-pill aeb-btn" id="aeb-test">Test AEB cut-in</button>
+        </div>
       </div>
     </div>
   </div>
@@ -365,7 +501,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
   <div class="stats reveal" aria-label="Key results">
     <div class="stat"><div class="n"><span class="count" data-to="0.031" data-dec="3">0.031</span><small>m</small></div><div class="l">RMS cross-track error at 160 km/h (LQR)</div></div>
     <div class="stat"><div class="n"><span class="count" data-to="99.94" data-dec="2">99.94</span><small>%</small></div><div class="l">χ² error reduction, Pose Graph SLAM</div></div>
-    <div class="stat"><div class="n">15<small>→</small><span class="count" data-to="2" data-dec="0">2</span><small>cm/m</small></div><div class="l">odometry drift on a warehouse robot</div></div>
+    <div class="stat"><div class="n">15<span class="arrow">→</span><span class="count" data-to="2" data-dec="0">2</span><small>cm/m</small></div><div class="l">odometry drift on a warehouse robot</div></div>
     <div class="stat"><div class="n"><span class="count" data-to="145" data-dec="0">145</span></div><div class="l">ODD elements turned into test scenarios</div></div>
   </div>
 </div>
@@ -378,9 +514,9 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
   <div class="wrap about">
     <div class="reveal">
       <div class="kicker">// why I build</div>
-      <p class="quote">In first grade I heard someone had built a solar-powered car. My thought wasn't "that's cool". It was <em>"I'll build a solar plane one day."</em></p>
-      <p>That instinct stuck. I'm drawn to machines that have to perceive, decide and act in a world that doesn't follow a script, and I'd rather understand every layer than glue packages together. That's why I wrote EKF-SLAM and Pose Graph SLAM from scratch, benchmarked controllers head to head, and reimplemented learned odometry straight from the paper.</p>
-      <p>Today that means autonomous driving: planning and control, and proving it's safe with scenario-based testing grounded in SOTIF, ISO 34502, UN R157 and Euro NCAP. Next, I want to take it to space.</p>
+      <p class="quote">In first grade I heard someone had built a solar-powered car. My thought wasn&rsquo;t &ldquo;that&rsquo;s cool&rdquo;. It was <em>&ldquo;I&rsquo;ll build a solar plane one day.&rdquo;</em></p>
+      <p>That instinct stuck. I&rsquo;m drawn to machines that have to perceive, decide and act in a world that doesn&rsquo;t follow a script, and I&rsquo;d rather understand every layer than glue packages together. That&rsquo;s why I wrote EKF-SLAM and Pose Graph SLAM from scratch, benchmarked controllers head to head, and reimplemented learned odometry straight from the paper.</p>
+      <p>Today that means autonomous driving: planning and control, and proving it&rsquo;s safe with scenario-based testing grounded in SOTIF, ISO 34502, UN R157 and Euro NCAP. Next, I want to take it to space.</p>
     </div>
     <div class="facts reveal" aria-label="Quick facts">
       <div class="fact"><span>Role</span><b>ADAS Developer, PEM Technologies</b></div>
@@ -392,15 +528,26 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     </div>
     <div class="pipe-wrap reveal">
       <div class="kicker">// the loop I work on</div>
-      <p class="pipe-cap">From raw sensor data to a validated manoeuvre: I've built a piece of every block.</p>
-      <ol class="pipe">
-        <li class="pnode" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 000 9M16.5 7.5a6.4 6.4 0 010 9M4.6 4.6a10.5 10.5 0 000 14.8M19.4 4.6a10.5 10.5 0 010 14.8"/></svg><b>Sense</b><span>LiDAR · camera · IMU · GPS</span></li>
-        <li class="pnode" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.5"/></svg><b>Localize</b><span>EKF · pose-graph SLAM</span></li>
-        <li class="pnode" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 18c4 0 6-3 8-6s4-6 8-6M12 12c2 3 4 6 8 6"/><circle cx="4" cy="18" r="1.6"/></svg><b>Predict</b><span>agent trajectories</span></li>
-        <li class="pnode" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V9a3 3 0 013-3h8"/><path d="M13 3l3 3-3 3"/><circle cx="5" cy="19" r="1.6"/></svg><b>Plan</b><span>behaviour · Hybrid A*</span></li>
-        <li class="pnode" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M3.8 10.5h6.3M13.9 10.5h6.3M12 14v6"/></svg><b>Control</b><span>LQR · Stanley · PID</span></li>
-        <li class="pnode" style="--i:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>Validate</b><span>SOTIF · scenarios · KPIs</span></li>
+      <div class="pipe-head">
+        <p class="pipe-cap">From raw sensor data to a validated manoeuvre: I&rsquo;ve built a piece of every block.</p>
+        <span class="pipe-hint">Click any stage to inspect stack &amp; evidence</span>
+      </div>
+      <ol class="pipe" id="pipe-list">
+        <li class="pnode active" data-stage="sense"><button type="button" class="pnode-btn" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 000 9M16.5 7.5a6.4 6.4 0 010 9M4.6 4.6a10.5 10.5 0 000 14.8M19.4 4.6a10.5 10.5 0 010 14.8"/></svg><b>Sense</b><span>LiDAR · camera · IMU · GPS</span></button></li>
+        <li class="pnode" data-stage="localize"><button type="button" class="pnode-btn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.5"/></svg><b>Localize</b><span>EKF · pose-graph SLAM</span></button></li>
+        <li class="pnode" data-stage="predict"><button type="button" class="pnode-btn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 18c4 0 6-3 8-6s4-6 8-6M12 12c2 3 4 6 8 6"/><circle cx="4" cy="18" r="1.6"/></svg><b>Predict</b><span>agent trajectories</span></button></li>
+        <li class="pnode" data-stage="plan"><button type="button" class="pnode-btn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V9a3 3 0 013-3h8"/><path d="M13 3l3 3-3 3"/><circle cx="5" cy="19" r="1.6"/></svg><b>Plan</b><span>behaviour · Hybrid A*</span></button></li>
+        <li class="pnode" data-stage="control"><button type="button" class="pnode-btn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M3.8 10.5h6.3M13.9 10.5h6.3M12 14v6"/></svg><b>Control</b><span>LQR · Stanley · PID</span></button></li>
+        <li class="pnode" data-stage="validate"><button type="button" class="pnode-btn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>Validate</b><span>SOTIF · scenarios · KPIs</span></button></li>
       </ol>
+      <div class="pipe-detail" id="pipe-detail" aria-live="polite">
+        <div class="pipe-detail-main">
+          <div class="pipe-detail-top"><span class="pipe-detail-stage" id="pd-stage">01 · Sense</span></div>
+          <p id="pd-text">Fusing 2D/3D LiDAR scans, wheel encoders, raw IMU windows, GPS and camera detections (YOLOv8n + PixyCam) with Madgwick &amp; 3rd-order low-pass noise filtering.</p>
+          <div class="pipe-detail-tags" id="pd-tags"><span class="tag">2D/3D LiDAR</span><span class="tag">IMU + Madgwick</span><span class="tag">YOLOv8n + Depth</span><span class="tag">Wheel Encoders</span></div>
+        </div>
+        <a class="pipe-detail-go" id="pd-link" href="#projects">Related projects →</a>
+      </div>
     </div>
   </div>
 </section>
@@ -409,14 +556,14 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
   <div class="wrap">
     <div class="head reveal">
       <div class="kicker">// experience</div>
-      <h2>Where I've built things</h2>
+      <h2>Where I&rsquo;ve built things</h2>
     </div>
     <div class="timeline">
       <span class="rail" aria-hidden="true"></span>
       <article class="job reveal">
         <div class="job-top"><h3>ADAS Developer · <span class="org">PEM Technologies</span></h3><span class="when">JUL 2026 – PRESENT · BANGALORE</span></div>
         <ul>
-          <li>Developed prediction, planning and control for the company's autonomous driving stack, with an independent AEB layer and a gRPC link to CARLA, validated closed-loop at 20 Hz on AEB, cut-in, vulnerable-road-user and occlusion scenarios.</li>
+          <li>Developed prediction, planning and control for the company&rsquo;s autonomous driving stack, with an independent AEB layer and a gRPC link to CARLA, validated closed-loop at 20 Hz on AEB, cut-in, vulnerable-road-user and occlusion scenarios.</li>
           <li>Building a scenario concretisation prototype that turns PEGASUS-style logical scenarios (parameter ranges) into concrete, physically consistent test cases for simulation.</li>
           <li>Defining per-case avoidability labels from UN R157, ISO 34502 and Euro NCAP references.</li>
         </ul>
@@ -448,109 +595,241 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     <div class="head reveal">
       <div class="kicker">// projects</div>
       <h2>Built from first principles</h2>
-      <p class="sub">No black boxes. Each one is implemented, measured and documented.</p>
+      <p class="sub">No black boxes. Each one is implemented, measured and documented — inspect any chart or open the architecture breakdown.</p>
     </div>
     <div class="filters reveal" role="group" aria-label="Filter projects">
-      <button class="filter on" data-f="all">All</button>
-      <button class="filter" data-f="ad">Driving &amp; control</button>
-      <button class="filter" data-f="slam">SLAM &amp; estimation</button>
-      <button class="filter" data-f="ml">Learning</button>
-      <button class="filter" data-f="rover">Rovers &amp; competitions</button>
+      <button type="button" class="filter on" data-f="all">All <span class="cnt">7</span></button>
+      <button type="button" class="filter" data-f="ad">Driving &amp; control <span class="cnt">2</span></button>
+      <button type="button" class="filter" data-f="slam">SLAM &amp; estimation <span class="cnt">3</span></button>
+      <button type="button" class="filter" data-f="ml">Learning <span class="cnt">2</span></button>
+      <button type="button" class="filter" data-f="rover">Rovers &amp; competitions <span class="cnt">2</span></button>
     </div>
-    <div class="grid">
+    <div class="grid" id="proj-grid">
       <article class="card feature reveal" data-c="ad">
-        <div class="media two">
-          <video class="lazyvid" muted loop playsinline preload="none" poster="media/carla_turn_poster.jpg" aria-label="CARLA vehicle tracking a tight 90 degree junction turn"><source data-src="media/carla_turn.mp4" type="video/mp4"></video>
-          <img class="contain" src="media/carla_compare.webp" loading="lazy" decoding="async" alt="Bar charts comparing RMS cross-track error of PID, Pure Pursuit, Stanley and LQR across four routes">
-          <span class="badge">CARLA · LIVE RUN + RESULTS</span>
+        <div class="media-shell">
+          <div class="media-bar">
+            <span>CARLA · LIVE RUN + INTERACTIVE 4-ROUTE BENCHMARK</span>
+            <div class="m-actions">
+              <button type="button" class="media-btn vid-toggle" data-target="carla-vid">Pause</button>
+              <button type="button" class="media-btn zoom-btn" data-type="img" data-src="media/carla_compare.webp" data-adapt="1" data-title="CARLA-MATLAB Control Bench — Full 4-Panel Matplotlib Benchmark">Plot ⤢</button>
+            </div>
+          </div>
+          <div class="media two">
+            <div>
+              <video id="carla-vid" class="lazyvid" muted loop playsinline preload="metadata" poster="media/carla_turn_poster.jpg" aria-label="CARLA vehicle tracking a tight 90 degree junction turn">
+                <source data-src="media/carla_turn.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="bench" id="carla-bench" aria-label="Interactive controller benchmark">
+              <div>
+                <div class="bench-top">
+                  <div class="bench-tabs" role="group" aria-label="Select route">
+                    <button type="button" class="btab on" data-route="lanechange">lanechange (160)</button>
+                    <button type="button" class="btab" data-route="highway">highway90 (120)</button>
+                    <button type="button" class="btab" data-route="turn90">turn90 (15)</button>
+                    <button type="button" class="btab" data-route="uturn">uturn (20)</button>
+                  </div>
+                  <div class="bench-mode" role="group" aria-label="Select metric">
+                    <button type="button" class="btab on" data-metric="rms">RMS CTE</button>
+                    <button type="button" class="btab" data-metric="effort">Effort</button>
+                  </div>
+                </div>
+                <div class="bench-sub" id="bench-sub" style="margin-top:8px">ISO double lane change · 746 m · 160 km/h · lower is better</div>
+              </div>
+              <div class="bench-bars" id="bench-bars"></div>
+              <div class="bench-note" id="bench-note">LQR models coupled lateral/heading dynamics via per-speed Riccati gain scheduling; PID suffers phase-margin divergence at 160 km/h (2.225 m RMS).</div>
+            </div>
+          </div>
         </div>
         <div class="cat">Path tracking · MATLAB / Simulink / CARLA</div>
         <h3>CARLA-MATLAB Control Bench</h3>
-        <p>PID, Pure Pursuit, Stanley and LQR compared head to head over four scenarios: a 174 m radius highway curve, a 4.9 m junction turn, a hairpin and a double lane change. LQR uses a bicycle model with a per-speed Riccati gain schedule. Curvature-based speed profiling, plus the same controllers driven from Simulink over UDP at 20 Hz.</p>
-        <div class="metric"><div><b>0.031 m</b><span>LQR RMS error, 160 km/h lane change</span></div><div><b>2.2 m</b><span>fixed-gain PID, same run</span></div><div><b>4 / 4</b><span>routes where LQR was best</span></div></div>
-        <div class="foot"><div class="tags"><span class="tag">LQR</span><span class="tag">Stanley</span><span class="tag">Pure Pursuit</span><span class="tag">Simulink</span></div>
-          <a class="go" href="https://github.com/VyomVyas25/Carla_Control_MATLAB" target="_blank" rel="noopener">Code <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+        <p>PID, Pure Pursuit, Stanley and LQR compared head to head on frozen CARLA trajectories with identical curvature feedforward and understeer compensation, plus Simulink closed-loop control over UDP at 20 Hz.</p>
+        <div class="metric">
+          <div><b>0.031 m</b><span>LQR RMS error, 160 km/h lane change</span></div>
+          <div><b>2.225 m</b><span>PID divergence on same run</span></div>
+          <div><b>4 / 4</b><span>routes where LQR ranked #1</span></div>
+        </div>
+        <div class="foot">
+          <div class="tags"><span class="tag">LQR</span><span class="tag">Stanley</span><span class="tag">Pure Pursuit</span><span class="tag">Simulink</span></div>
+          <div class="card-links">
+            <button type="button" class="case-btn" data-case="carla">Architecture &amp; notes</button>
+            <a class="go" href="https://github.com/VyomVyas25/Carla_Control_MATLAB" target="_blank" rel="noopener">Code <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
       </article>
+
       <article class="card reveal" data-c="slam">
-        <div class="media"><video class="lazyvid" muted loop playsinline preload="none" poster="media/pgs_rec_poster.jpg" aria-label="Pose graph SLAM building a map in RViz"><source data-src="media/pgs_rec.mp4" type="video/mp4"></video><span class="badge">RVIZ · MAP BUILDING</span></div>
+        <div class="media-shell">
+          <div class="media-bar">
+            <span>RVIZ2 · MAP BUILDING &amp; LOOP CLOSURE</span>
+            <div class="m-actions">
+              <button type="button" class="media-btn vid-toggle" data-target="pgs-vid">Pause</button>
+              <button type="button" class="media-btn zoom-btn" data-type="img" data-src="media/pgs_map.webp" data-title="Pose Graph SLAM — Reprojected Point Cloud Map">Map ⤢</button>
+            </div>
+          </div>
+          <div class="media">
+            <video id="pgs-vid" class="lazyvid" muted loop playsinline preload="metadata" poster="media/pgs_rec_poster.jpg" aria-label="Pose graph SLAM building a map in RViz">
+              <source data-src="media/pgs_rec.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
         <div class="cat">Graph SLAM · ROS 2 / C++</div>
         <h3>Pose Graph SLAM from scratch</h3>
-        <p>2D LiDAR and odometry pose graph with ICP scan matching for loop closure, optimised with Gauss-Newton on TurtleBot3 in Gazebo, correcting drift from injected odometry noise.</p>
-        <div class="metric"><div><b>99.94%</b><span>χ² reduction (11,404 → 6.79)</span></div><div><b>668</b><span>pose nodes, 24 closures</span></div></div>
-        <div class="foot"><div class="tags"><span class="tag">ICP</span><span class="tag">Gauss-Newton</span></div>
-          <a class="go" href="https://github.com/VyomVyas25/Pose_Graph_SLAM" target="_blank" rel="noopener">Code <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+        <p>2D LiDAR and odometry pose graph with ICP scan matching for loop closure, optimised with sparse Gauss-Newton on TurtleBot3 in Gazebo to snap drifted trajectories back into alignment.</p>
+        <div class="metric"><div><b>99.94%</b><span>χ² reduction (11,404 → 6.79)</span></div><div><b>668</b><span>pose nodes, 24 loop closures</span></div></div>
+        <div class="foot">
+          <div class="tags"><span class="tag">ICP</span><span class="tag">Gauss-Newton</span><span class="tag">Eigen3</span></div>
+          <div class="card-links">
+            <button type="button" class="case-btn" data-case="pgs">Architecture &amp; notes</button>
+            <a class="go" href="https://github.com/VyomVyas25/Pose_Graph_SLAM" target="_blank" rel="noopener">Code <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
       </article>
+
       <article class="card reveal" data-c="slam">
-        <div class="media"><img src="media/ekf.webp" loading="lazy" decoding="async" alt="EKF-SLAM in RViz2 showing estimated trajectory, landmarks and uncertainty ellipses"><span class="badge">RVIZ2 · POSE + LANDMARKS</span></div>
+        <div class="media-shell">
+          <div class="media-bar">
+            <span>RVIZ2 · POSE + LANDMARK ELLIPSES</span>
+            <div class="m-actions">
+              <button type="button" class="media-btn zoom-btn" data-type="img" data-src="media/ekf.webp" data-title="EKF-SLAM in RViz2 — Gazebo vs Estimated Landmarks">Inspect ⤢</button>
+            </div>
+          </div>
+          <div class="media">
+            <img class="media-zoom zoom-trigger" src="media/ekf.webp" loading="lazy" decoding="async" data-type="img" data-src="media/ekf.webp" data-title="EKF-SLAM in RViz2 — Gazebo vs Estimated Landmarks" alt="EKF-SLAM in RViz2 showing estimated trajectory, landmarks and uncertainty ellipses">
+          </div>
+        </div>
         <div class="cat">EKF SLAM · ROS 2 / Python</div>
         <h3>EKF-SLAM from scratch</h3>
         <p>Extended Kalman Filter fusing wheel odometry and 2D LiDAR for joint pose and landmark estimation, with a custom two-layer nested-loop matcher aligning LiDAR edge features to cylindrical landmarks.</p>
         <div class="metric"><div><b>0.002 m</b><span>pose accuracy in Gazebo</span></div><div><b>Real-time</b><span>map + uncertainty in RViz2</span></div></div>
-        <div class="foot"><div class="tags"><span class="tag">EKF</span><span class="tag">Data association</span></div>
-          <a class="go" href="https://github.com/VyomVyas25/EKF_SLAM" target="_blank" rel="noopener">Code <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+        <div class="foot">
+          <div class="tags"><span class="tag">EKF</span><span class="tag">Data association</span></div>
+          <div class="card-links">
+            <button type="button" class="case-btn" data-case="ekf">Architecture &amp; notes</button>
+            <a class="go" href="https://github.com/VyomVyas25/EKF_SLAM" target="_blank" rel="noopener">Code <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
       </article>
+
       <article class="card reveal" data-c="ml slam">
-        <div class="media"><img class="contain" src="media/nio_traj.webp" loading="lazy" decoding="async" alt="Neural inertial odometry trajectory tracking ground-truth ovals versus classical double integration drifting away"><span class="badge">LEARNED VS CLASSICAL</span></div>
+        <div class="media-shell">
+          <div class="media-bar">
+            <span>OXIOD 530 M HELD-OUT · LEARNED VS CLASSICAL</span>
+            <div class="m-actions">
+              <button type="button" class="media-btn zoom-btn" data-type="img" data-src="media/nio_traj.webp" data-adapt="1" data-title="Neural Inertial Odometry — Cross-Distribution Trajectory vs Classical Double Integration">Inspect ⤢</button>
+            </div>
+          </div>
+          <div class="media plot-bg">
+            <img class="contain plot-adapt media-zoom zoom-trigger" src="media/nio_traj.webp" loading="lazy" decoding="async" data-type="img" data-src="media/nio_traj.webp" data-adapt="1" data-title="Neural Inertial Odometry — Cross-Distribution Trajectory vs Classical Double Integration" alt="Neural inertial odometry trajectory tracking ground-truth ovals versus classical double integration drifting away">
+          </div>
+        </div>
         <div class="cat">Learned odometry · PyTorch</div>
         <h3>Neural Inertial Odometry</h3>
-        <p>A 1-D ResNet that regresses velocity from raw IMU windows (RoNIN-style, reimplemented from the paper), integrated into a trajectory and benchmarked against classical double integration on OxIOD.</p>
-        <div class="metric"><div><b>0.99%</b><span>drift over a 530 m held-out run</span></div><div><b>979%</b><span>classical baseline drift</span></div></div>
-        <div class="foot"><div class="tags"><span class="tag">ResNet</span><span class="tag">IMU</span><span class="tag">OxIOD</span></div>
-          <a class="go" href="https://github.com/VyomVyas25/Neural_Inertial_Odometry" target="_blank" rel="noopener">Code <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+        <p>A 1-D ResNet with a TLIO-style uncertainty head that regresses body-frame velocity from raw IMU windows (RoNIN-style, from scratch), integrated into a path and benchmarked on OxIOD.</p>
+        <div class="metric"><div><b>0.99%</b><span>drift over 530 m (2.56 m ATE)</span></div><div><b>979%</b><span>classical baseline (2,783 m ATE)</span></div></div>
+        <div class="foot">
+          <div class="tags"><span class="tag">1-D ResNet</span><span class="tag">IMU</span><span class="tag">OxIOD</span></div>
+          <div class="card-links">
+            <button type="button" class="case-btn" data-case="nio">Architecture &amp; notes</button>
+            <a class="go" href="https://github.com/VyomVyas25/Neural_Inertial_Odometry" target="_blank" rel="noopener">Code <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
       </article>
+
       <article class="card reveal" data-c="ml">
-        <div class="media"><img class="contain" src="media/rl_rollouts.webp" loading="lazy" decoding="async" alt="Rollouts of the trained PPO policy navigating a differential-drive robot around obstacles to goals"><span class="badge">PPO · POLICY ROLLOUTS</span></div>
+        <div class="media-shell">
+          <div class="media-bar">
+            <span>PPO · POLICY ROLLOUTS (NO RL FRAMEWORKS)</span>
+            <div class="m-actions">
+              <button type="button" class="media-btn zoom-btn" data-type="img" data-src="media/rl_rollouts.webp" data-adapt="1" data-title="PPO Differential-Drive Navigation — Policy Rollouts">Inspect ⤢</button>
+            </div>
+          </div>
+          <div class="media plot-bg">
+            <img class="contain plot-adapt media-zoom zoom-trigger" src="media/rl_rollouts.webp" loading="lazy" decoding="async" data-type="img" data-src="media/rl_rollouts.webp" data-adapt="1" data-title="PPO Differential-Drive Navigation — Policy Rollouts" alt="Rollouts of the trained PPO policy navigating a differential-drive robot around obstacles to goals">
+          </div>
+        </div>
         <div class="cat">Reinforcement learning · PyTorch</div>
         <h3>PPO navigation, from scratch</h3>
-        <p>Proximal Policy Optimization with GAE on a custom differential-drive environment with LiDAR-style ray casting, plus DQN, Double DQN, A2C and REINFORCE implementations. No RL frameworks.</p>
-        <div class="metric"><div><b>~96%</b><span>goal-reaching on random layouts</span></div><div><b>5</b><span>algorithms implemented</span></div></div>
-        <div class="foot"><div class="tags"><span class="tag">PPO</span><span class="tag">GAE</span><span class="tag">DQN</span></div>
-          <a class="go" href="https://github.com/VyomVyas25/RL_Projects" target="_blank" rel="noopener">Code <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+        <p>Proximal Policy Optimization with GAE on a custom differential-drive environment with analytic LiDAR ray casting, plus DQN, Double DQN, A2C and REINFORCE implemented from papers without RL libraries.</p>
+        <div class="metric"><div><b>~96%</b><span>goal-reaching on random layouts</span></div><div><b>5</b><span>RL algorithms from scratch</span></div></div>
+        <div class="foot">
+          <div class="tags"><span class="tag">PPO</span><span class="tag">GAE</span><span class="tag">DQN</span></div>
+          <div class="card-links">
+            <button type="button" class="case-btn" data-case="ppo">Architecture &amp; notes</button>
+            <a class="go" href="https://github.com/VyomVyas25/RL_Projects" target="_blank" rel="noopener">Code <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
       </article>
+
       <article class="card reveal" data-c="rover">
-        <div class="media"><svg class="anim-svg" id="orion" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: a rocker-bogie rover driving over rough terrain, its wheels following the ground, LiDAR sweeping and an arrow sign detected ahead">
-          <defs><linearGradient id="osky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07090d"/><stop offset="1" stop-color="#121a26"/></linearGradient></defs>
-          <rect width="320" height="180" fill="url(#osky)"/>
-          <g fill="#8b97a8"><circle cx="30" cy="22" r=".9"/><circle cx="88" cy="48" r=".7"/><circle cx="140" cy="16" r="1"/><circle cx="205" cy="38" r=".8"/><circle cx="262" cy="20" r="1.1"><animate attributeName="opacity" values="1;.2;1" dur="3s" repeatCount="indefinite"/></circle><circle cx="300" cy="60" r=".7"/><circle cx="58" cy="78" r=".6"/><circle cx="178" cy="70" r=".8"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" repeatCount="indefinite"/></circle></g>
-          <g id="oWorld"><g id="oSigns"></g><path id="oGround" fill="#141c28"/><path id="oRidge" fill="none" stroke="#f59e0b" stroke-opacity=".55" stroke-width="1.2"/><g id="oProps"></g></g>
-          <g stroke="#8b97a8" stroke-width="1.6" stroke-linecap="round"><line class="oleg"/><line class="oleg"/><line class="oleg"/></g>
-          <g id="oBody">
-            <line x1="12" y1="-12" x2="12" y2="-26" stroke="#8b97a8" stroke-width="1.6"/>
-            <g id="oSweep"><line x1="0" y1="0" x2="72" y2="0" stroke="#22d3ee" stroke-opacity=".55" stroke-width="1"/></g>
-            <circle cx="12" cy="-27" r="3" fill="#22d3ee"/>
-            <rect x="-26" y="-12" width="52" height="13" rx="3" fill="#0f141d" stroke="#22d3ee" stroke-width="1.4"/><rect x="-20" y="-9" width="14" height="5" rx="1" fill="#22d3ee" fill-opacity=".35"/>
-          </g>
-          <g fill="#0b0f15" stroke="#8b97a8" stroke-width="1.4"><g class="ow"><circle r="6"/><path d="M-4 0h8M0-4v8" stroke-width="1"/></g><g class="ow"><circle r="6"/><path d="M-4 0h8M0-4v8" stroke-width="1"/></g><g class="ow"><circle r="6"/><path d="M-4 0h8M0-4v8" stroke-width="1"/></g></g>
-        </svg><span class="badge">ILLUSTRATION · ROVER NAV</span></div>
+        <div class="media-shell">
+          <div class="media-bar">
+            <span>ILLUSTRATION · ROCKER-BOGIE ROVER NAV</span>
+          </div>
+          <div class="media">
+            <svg class="anim-svg" id="orion" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: a rocker-bogie rover driving over rough terrain, its wheels following the ground, LiDAR sweeping and an arrow sign detected ahead">
+              <defs><linearGradient id="osky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07090d"/><stop offset="1" stop-color="#121a26"/></linearGradient></defs>
+              <rect width="320" height="180" fill="url(#osky)"/>
+              <g fill="#8b97a8"><circle cx="30" cy="22" r=".9"/><circle cx="88" cy="48" r=".7"/><circle cx="140" cy="16" r="1"/><circle cx="205" cy="38" r=".8"/><circle cx="262" cy="20" r="1.1"><animate attributeName="opacity" values="1;.2;1" dur="3s" repeatCount="indefinite"/></circle><circle cx="300" cy="60" r=".7"/><circle cx="58" cy="78" r=".6"/><circle cx="178" cy="70" r=".8"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" repeatCount="indefinite"/></circle></g>
+              <g id="oWorld"><g id="oSigns"></g><path id="oGround" fill="#141c28"/><path id="oRidge" fill="none" stroke="#f59e0b" stroke-opacity=".55" stroke-width="1.2"/><g id="oProps"></g></g>
+              <g stroke="#8b97a8" stroke-width="1.6" stroke-linecap="round"><line class="oleg"/><line class="oleg"/><line class="oleg"/></g>
+              <g id="oBody">
+                <line x1="12" y1="-12" x2="12" y2="-26" stroke="#8b97a8" stroke-width="1.6"/>
+                <g id="oSweep"><line x1="0" y1="0" x2="72" y2="0" stroke="#22d3ee" stroke-opacity=".55" stroke-width="1"/></g>
+                <circle cx="12" cy="-27" r="3" fill="#22d3ee"/>
+                <rect x="-26" y="-12" width="52" height="13" rx="3" fill="#0f141d" stroke="#22d3ee" stroke-width="1.4"/><rect x="-20" y="-9" width="14" height="5" rx="1" fill="#22d3ee" fill-opacity=".35"/>
+              </g>
+              <g fill="#0b0f15" stroke="#8b97a8" stroke-width="1.4"><g class="ow"><circle r="6"/><path d="M-4 0h8M0-4v8" stroke-width="1"/></g><g class="ow"><circle r="6"/><path d="M-4 0h8M0-4v8" stroke-width="1"/></g><g class="ow"><circle r="6"/><path d="M-4 0h8M0-4v8" stroke-width="1"/></g></g>
+            </svg>
+          </div>
+        </div>
         <div class="cat">Space robotics · ROS 2</div>
         <h3>ORION all-terrain rover</h3>
-        <p>rclpy and rclcpp nodes for 2D LiDAR, GPS, IMU and webcam navigation, verified in Gazebo, with YOLOv8n detections fused with LiDAR depth for real-time arrow recognition and 5.8 GHz long-range comms.</p>
-        <div class="metric"><div><b>#14</b><span>International Rover Challenge '25</span></div><div><b>YOLOv8n</b><span>+ LiDAR depth fusion</span></div></div>
-        <div class="foot"><div class="tags"><span class="tag">Navigation</span><span class="tag">Sensor fusion</span></div>
-          <a class="go" href="https://drive.google.com/file/d/1p-nHttkD6TvhloZKIVFj8w704kD424Q_/view?usp=drivesdk" target="_blank" rel="noopener">Photo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+        <p>rclpy and rclcpp nodes for 2D LiDAR, GPS, IMU and webcam navigation, verified in Gazebo, with YOLOv8n detections fused with LiDAR depth for real-time arrow recognition, 6-DOF arm teleop and 5.8 GHz comms.</p>
+        <div class="metric"><div><b>#14</b><span>International Rover Challenge &rsquo;25</span></div><div><b>YOLOv8n</b><span>+ LiDAR depth fusion</span></div></div>
+        <div class="foot">
+          <div class="tags"><span class="tag">Navigation</span><span class="tag">Sensor fusion</span><span class="tag">6-DOF Arm</span></div>
+          <div class="card-links">
+            <button type="button" class="case-btn" data-case="orion">Architecture &amp; notes</button>
+            <a class="go" href="https://drive.google.com/file/d/1p-nHttkD6TvhloZKIVFj8w704kD424Q_/view?usp=drivesdk" target="_blank" rel="noopener">Photo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
       </article>
+
       <article class="card reveal" data-c="ad rover">
-        <div class="media"><svg class="anim-svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: a small autonomous car following a track line with its camera field of view and a spinning LiDAR beam">
-          <defs><path id="nxp" d="M80 40 H240 C292 40 292 140 240 140 H200 C178 140 174 108 160 108 C146 108 142 140 120 140 H80 C28 140 28 40 80 40 Z"/>
-            <pattern id="ngrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#1a2230" stroke-width=".6"/></pattern></defs>
-          <rect width="320" height="180" fill="#0b0f15"/><rect width="320" height="180" fill="url(#ngrid)"/>
-          <use href="#nxp" fill="none" stroke="#243044" stroke-width="30" stroke-linejoin="round"/>
-          <use href="#nxp" fill="none" stroke="#0f141d" stroke-width="26" stroke-linejoin="round"/>
-          <use href="#nxp" fill="none" stroke="#e6ebf2" stroke-opacity=".8" stroke-width="1.6"/>
-          <g fill="none" stroke="#8b97a8" stroke-width="1.2"><rect x="152" y="70" width="14" height="14" rx="2"/><rect x="214" y="18" width="12" height="12" rx="2"/></g>
-          <g><animateMotion dur="8s" repeatCount="indefinite" rotate="auto"><mpath href="#nxp"/></animateMotion>
-            <path d="M6 0 L40 -14 L40 14 Z" fill="#22d3ee" fill-opacity=".14"/>
-            <g><line x1="0" y1="0" x2="34" y2="0" stroke="#f59e0b" stroke-opacity=".75" stroke-width="1"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.1s" repeatCount="indefinite"/></g>
-            <rect x="-9" y="-5" width="18" height="10" rx="2.5" fill="#22d3ee"/><rect x="3" y="-3.5" width="4" height="7" fill="#07090d"/>
-          </g>
-          <text x="12" y="170" font-family="JetBrains Mono,monospace" font-size="8" fill="#5b6676">camera edge vectors · 2D LiDAR · 30 Hz</text>
-        </svg><span class="badge">ILLUSTRATION · LINE FOLLOWING</span></div>
+        <div class="media-shell">
+          <div class="media-bar">
+            <span>ILLUSTRATION · VISION + LIDAR LINE FOLLOWING</span>
+          </div>
+          <div class="media">
+            <svg class="anim-svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: a small autonomous car following a track line with its camera field of view and a spinning LiDAR beam">
+              <defs><path id="nxp" d="M80 40 H240 C292 40 292 140 240 140 H200 C178 140 174 108 160 108 C146 108 142 140 120 140 H80 C28 140 28 40 80 40 Z"/>
+                <pattern id="ngrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#1a2230" stroke-width=".6"/></pattern></defs>
+              <rect width="320" height="180" fill="#0b0f15"/><rect width="320" height="180" fill="url(#ngrid)"/>
+              <use href="#nxp" fill="none" stroke="#243044" stroke-width="30" stroke-linejoin="round"/>
+              <use href="#nxp" fill="none" stroke="#0f141d" stroke-width="26" stroke-linejoin="round"/>
+              <use href="#nxp" fill="none" stroke="#e6ebf2" stroke-opacity=".8" stroke-width="1.6"/>
+              <g fill="none" stroke="#8b97a8" stroke-width="1.2"><rect x="152" y="70" width="14" height="14" rx="2"/><rect x="214" y="18" width="12" height="12" rx="2"/></g>
+              <g><animateMotion dur="8s" repeatCount="indefinite" rotate="auto"><mpath href="#nxp"/></animateMotion>
+                <path d="M6 0 L40 -14 L40 14 Z" fill="#22d3ee" fill-opacity=".14"/>
+                <g><line x1="0" y1="0" x2="34" y2="0" stroke="#f59e0b" stroke-opacity=".75" stroke-width="1"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.1s" repeatCount="indefinite"/></g>
+                <rect x="-9" y="-5" width="18" height="10" rx="2.5" fill="#22d3ee"/><rect x="3" y="-3.5" width="4" height="7" fill="#07090d"/>
+              </g>
+              <text x="12" y="170" font-family="JetBrains Mono,monospace" font-size="8" fill="#647082">camera edge vectors · 2D LiDAR · 30 Hz</text>
+            </svg>
+          </div>
+        </div>
         <div class="cat">Competition · ROS 2 / Gazebo</div>
         <h3>NXP Cup autonomous car</h3>
-        <p>Simulation-based self-driving car with a Pixy camera and 2D LiDAR. I wrote the main driving node: line following from camera edge vectors, LiDAR obstacle avoidance, and steering and speed control.</p>
+        <p>Simulation-based self-driving car with a Pixy camera and 2D LiDAR. Wrote the main driving node: line following from camera edge vectors, LiDAR obstacle avoidance, and steering and speed control.</p>
         <div class="metric"><div><b>30 Hz</b><span>ROS 2 control loop</span></div><div><b>Camera + LiDAR</b><span>lane and obstacle handling</span></div></div>
-        <div class="foot"><div class="tags"><span class="tag">rclpy</span><span class="tag">PixyCam</span></div>
-          <a class="go" href="https://github.com/VyomVyas25/NXP_Cup-Pixy_and_LiDAR_based_autonomous_car_simulation" target="_blank" rel="noopener">Code <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+        <div class="foot">
+          <div class="tags"><span class="tag">rclpy</span><span class="tag">PixyCam</span></div>
+          <div class="card-links">
+            <button type="button" class="case-btn" data-case="nxp">Architecture &amp; notes</button>
+            <a class="go" href="https://github.com/VyomVyas25/NXP_Cup-Pixy_and_LiDAR_based_autonomous_car_simulation" target="_blank" rel="noopener">Code <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
       </article>
     </div>
   </div>
@@ -581,9 +860,9 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     </div>
     <div class="awards">
       <div class="award reveal"><div class="rank gold">1st</div><h4>GUJCOST Robofest 3.0</h4><p>Gujarat Government, 2023. Autonomy on the RCL-E rover, ahead of top IIT and NIT teams.</p><a href="https://drive.google.com/file/d/1Q-meR8BxgoLzkmLWZiDL32MGD63A66Nu/view" target="_blank" rel="noopener">Watch run →</a></div>
-      <div class="award reveal"><div class="rank">#14</div><h4>International Rover Challenge '25</h4><p>Space Robotics Society, international field.</p></div>
-      <div class="award reveal"><div class="rank">#17</div><h4>International Rover Challenge '24</h4><p>Space Robotics Society, international field.</p><a href="https://drive.google.com/file/d/1ISELxU9LS_txgwP_myrbm55EQkc6bMPS/view" target="_blank" rel="noopener">Certificate →</a></div>
-      <div class="award reveal"><div class="rank">Top 10</div><h4>Rover Design Challenge '25</h4><p>Finalist, design and architecture.</p></div>
+      <div class="award reveal"><div class="rank">#14</div><h4>International Rover Challenge &rsquo;25</h4><p>Space Robotics Society, international field.</p></div>
+      <div class="award reveal"><div class="rank">#17</div><h4>International Rover Challenge &rsquo;24</h4><p>Space Robotics Society, international field.</p><a href="https://drive.google.com/file/d/1ISELxU9LS_txgwP_myrbm55EQkc6bMPS/view" target="_blank" rel="noopener">Certificate →</a></div>
+      <div class="award reveal"><div class="rank">Top 10</div><h4>Rover Design Challenge &rsquo;25</h4><p>Finalist, design and architecture.</p></div>
     </div>
     <div class="edu reveal">
       <div><h3>B.Tech, Electrical Engineering</h3><p>Sardar Vallabhbhai National Institute of Technology, Surat · 2022 – 2026</p></div>
@@ -605,11 +884,11 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
       </svg>
       <div>
         <div class="kicker">// contact</div>
-        <h2>Let's build something that moves.</h2>
-        <p class="sub">Autonomy, robotics or space: if it has to perceive, plan and act in the real world, I'd like to hear about it.</p>
+        <h2>Let&rsquo;s build something that moves.</h2>
+        <p class="sub">Autonomy, robotics or space: if it has to perceive, plan and act in the real world, I&rsquo;d like to hear about it.</p>
       </div>
       <div class="clinks">
-        <button class="clink" id="copy" data-email="vyom2512vyas@gmail.com"><span class="em" style="color:var(--text);font-size:15px">vyom2512vyas@gmail.com</span> <span>Copy</span></button>
+        <button type="button" class="clink" id="copy" data-email="vyom2512vyas@gmail.com"><span class="em">vyom2512vyas@gmail.com</span> <span class="copy-state">Copy</span></button>
         <a class="clink" href="https://www.linkedin.com/in/vyom-vyas-b860772b8/" target="_blank" rel="noopener">LinkedIn <span>/in/vyom-vyas</span></a>
         <a class="clink" href="https://github.com/VyomVyas25" target="_blank" rel="noopener">GitHub <span>@VyomVyas25</span></a>
         <a class="clink" href="Vyom_Vyas_Resume.pdf" target="_blank" rel="noopener">Resume <span>PDF</span></a>
@@ -622,13 +901,41 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Vyom Vyas</span>
-    <span class="mono">built by hand · no templates</span>
+    <span class="mono">built by hand · zero frameworks</span>
+    <a class="top-link" href="#top">Back to top ↑</a>
   </div>
 </footer>
-<div class="toast" id="toast" role="status" aria-live="polite">Email copied</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Email copied to clipboard</div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<!-- Architecture & Case Study Drawer -->
+<div class="modal-backdrop" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-title">
+  <div class="drawer">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-kicker" id="case-kicker"></div>
+        <h3 id="case-title"></h3>
+      </div>
+      <button type="button" class="drawer-close" id="case-close" aria-label="Close case study">✕</button>
+    </div>
+    <div id="case-body"></div>
+    <div class="drawer-foot">
+      <div class="tags" id="case-tags"></div>
+      <a class="btn btn-primary" id="case-link" href="#" target="_blank" rel="noopener">View repository ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- Media Lightbox -->
+<div class="modal-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div class="lightbox-box">
+    <div class="lightbox-top">
+      <span id="lb-title">Media Preview</span>
+      <button type="button" class="drawer-close" id="lb-close" aria-label="Close media preview">✕</button>
+    </div>
+    <div class="lightbox-stage" id="lb-stage"></div>
+  </div>
+</div>
+
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -637,78 +944,224 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
   $('#yr').textContent = new Date().getFullYear();
 
   /* theme */
-  $('#theme').addEventListener('click', () => {
+  const themeBtn = $('#theme');
+  const syncThemeAria = () => {
+    const cur = root.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    themeBtn.setAttribute('aria-pressed', String(cur === 'light'));
+  };
+  syncThemeAria();
+  themeBtn.addEventListener('click', () => {
     const cur = root.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     root.dataset.theme = cur === 'light' ? 'dark' : 'light';
     try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    syncThemeAria();
   });
 
-  /* nav */
+  /* nav & scroll spy */
   const nav = $('#nav'), links = $('#links'), menu = $('#menu');
   const onScroll = () => nav.classList.toggle('scrolled', scrollY > 10);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  menu.addEventListener('click', () => { const o = links.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
-  $$('#links a').forEach(a => a.addEventListener('click', () => { links.classList.remove('open'); menu.setAttribute('aria-expanded', false); }));
+  menu.addEventListener('click', () => {
+    const o = links.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(o));
+  });
+  $$('#links a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open'); menu.setAttribute('aria-expanded', 'false');
+  }));
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) $$('#links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
+  }), { rootMargin: '-40% 0px -52% 0px' });
   $$('main section[id]').forEach(s => spy.observe(s));
 
-  /* copy email */
-  const toast = $('#toast');
-  $('#copy').addEventListener('click', async e => {
+  /* copy email with inline + toast feedback */
+  const toast = $('#toast'), copyBtn = $('#copy'), copyState = $('.copy-state', copyBtn);
+  let copyTimer = null;
+  copyBtn.addEventListener('click', async e => {
     const em = e.currentTarget.dataset.email;
     try { await navigator.clipboard.writeText(em); } catch (_) { location.href = 'mailto:' + em; return; }
-    toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1600);
+    copyBtn.classList.add('copied'); copyState.textContent = 'Copied ✓';
+    toast.classList.add('show');
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      toast.classList.remove('show');
+      copyBtn.classList.remove('copied'); copyState.textContent = 'Copy';
+    }, 1800);
   });
 
   /* project filters */
+  const grid = $('#proj-grid');
   $$('.filter').forEach(b => b.addEventListener('click', () => {
     $$('.filter').forEach(x => x.classList.toggle('on', x === b));
     const f = b.dataset.f;
-    $$('.card').forEach(c => c.classList.toggle('hide', f !== 'all' && !c.dataset.c.split(' ').includes(f)));
+    grid.classList.toggle('filtered', f !== 'all');
+    $$('.card', grid).forEach(c => c.classList.toggle('hide', f !== 'all' && !c.dataset.c.split(' ').includes(f)));
   }));
 
-  /* pointer effects */
+  /* pointer spotlight + subtle button magnet */
   if (matchMedia('(hover:hover)').matches && !reduce) {
     const glow = $('.cursor-glow');
     addEventListener('pointermove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; }, { passive: true });
-    $$('.card').forEach(c => {
-      c.addEventListener('pointermove', e => {
-        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
-        c.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 4}deg) rotateY(${(x - 0.5) * 5}deg)`;
-      });
-      c.addEventListener('pointerleave', () => { c.style.transform = ''; });
-    });
+    $$('.card').forEach(c => c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    }));
     $$('.magnetic').forEach(b => {
-      b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .28}px)`; });
+      b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .16}px,${(e.clientY - r.top - r.height / 2) * .22}px)`; });
       b.addEventListener('pointerleave', () => { b.style.transform = ''; });
     });
   }
 
-  /* project videos: load on approach, play only while visible; reduced-motion users get controls instead */
+  /* interactive 6-stage AD loop inspector */
+  const STAGES = {
+    sense: {
+      label: '01 · Sense',
+      text: 'Fusing 2D/3D LiDAR scans, wheel encoders, raw IMU windows, GPS and camera detections (YOLOv8n + PixyCam) with Madgwick & 3rd-order low-pass noise filtering.',
+      tags: ['2D/3D LiDAR', 'IMU + Madgwick', 'YOLOv8n + Depth', 'Wheel Encoders'],
+      href: '#projects', linkText: 'See sensor projects →'
+    },
+    localize: {
+      label: '02 · Localize',
+      text: 'Built EKF-SLAM (0.002 m Gazebo accuracy), C++ Pose Graph SLAM with ICP loop closures (99.94% χ² drop), warehouse EKF tuning (15 → 2 cm/m drift) and learned 1-D ResNet odometry.',
+      tags: ['Pose Graph SLAM', 'EKF-SLAM', 'ICP Loop Closure', 'Neural Odometry'],
+      href: '#projects', linkText: 'Inspect SLAM projects →'
+    },
+    predict: {
+      label: '03 · Predict',
+      text: 'Motion prediction of surrounding road users in CARLA closed-loop scenarios—handling cut-ins, occlusions and vulnerable road users for downstream risk assessment.',
+      tags: ['Trajectory Prediction', 'Cut-In Scenarios', 'Occlusion Handling', 'CARLA'],
+      href: '#experience', linkText: 'See PEM experience →'
+    },
+    plan: {
+      label: '04 · Plan',
+      text: 'Behavioural planning, lane changes, dynamic obstacle avoidance with replanning, Hybrid A*, plus custom PPO navigation reaching ~96% success from scratch.',
+      tags: ['Hybrid A*', 'Replanning', 'PPO Navigation', 'Nav2'],
+      href: '#projects', linkText: 'Explore planning work →'
+    },
+    control: {
+      label: '05 · Control',
+      text: 'Bicycle-model LQR with per-speed Riccati gain scheduling, Stanley, Pure Pursuit, PID, curvature-based speed profiling and an independent AEB braking layer at 20 Hz.',
+      tags: ['LQR Riccati', 'Stanley', 'Pure Pursuit', 'Independent AEB'],
+      href: '#projects', linkText: 'Open CARLA benchmark →'
+    },
+    validate: {
+      label: '06 · Validate',
+      text: 'ODD-to-PEGASUS pipeline (145 elements, ~48% infeasible combinations pruned), logical-to-concrete scenario concretisation and avoidability labels via SOTIF, ISO 34502, UN R157 & Euro NCAP.',
+      tags: ['ISO 21448 SOTIF', 'PEGASUS', 'ISO 34502', 'UN R157 / Euro NCAP'],
+      href: '#experience', linkText: 'See V&V experience →'
+    }
+  };
+  const pipeNodes = $$('#pipe-list .pnode');
+  const pdStage = $('#pd-stage'), pdText = $('#pd-text'), pdTags = $('#pd-tags'), pdLink = $('#pd-link');
+  let pipeLocked = false, pipeIdx = 0;
+  const setStage = (key, lock) => {
+    const s = STAGES[key]; if (!s) return;
+    if (lock) pipeLocked = true;
+    pipeNodes.forEach((n, i) => {
+      const on = n.dataset.stage === key;
+      n.classList.toggle('active', on);
+      $('.pnode-btn', n).setAttribute('aria-pressed', String(on));
+      if (on) pipeIdx = i;
+    });
+    pdStage.textContent = s.label;
+    pdText.textContent = s.text;
+    pdTags.innerHTML = s.tags.map(t => `<span class="tag">${t}</span>`).join('');
+    pdLink.href = s.href; pdLink.textContent = s.linkText;
+  };
+  pipeNodes.forEach(n => $('.pnode-btn', n).addEventListener('click', () => setStage(n.dataset.stage, true)));
+  if (!reduce) {
+    setInterval(() => {
+      if (pipeLocked || document.hidden) return;
+      pipeIdx = (pipeIdx + 1) % pipeNodes.length;
+      setStage(pipeNodes[pipeIdx].dataset.stage, false);
+    }, 2800);
+  }
+
+  /* interactive CARLA benchmark panel */
+  const CARLA_ROUTES = {
+    lanechange: {
+      sub: 'ISO double lane change · 746 m · 160 km/h · lower is better',
+      note: 'LQR models coupled lateral & heading dynamics via per-speed Riccati gains. PID hits a phase-margin failure at 160 km/h (2.225 m RMS, 78.59 °/s effort).',
+      rms:  [['LQR', 0.031, 'lqr', true], ['Stanley', 0.060, 'stanley'], ['Pure Pursuit', 0.262, 'pp'], ['PID', 2.225, 'pid']],
+      effort: [['Pure Pursuit', 0.61, 'pp', true], ['Stanley', 1.67, 'stanley'], ['LQR', 3.66, 'lqr'], ['PID', 78.59, 'pid']]
+    },
+    highway: {
+      sub: 'Highway sweep (R = 174 m) · 544 m · 120 km/h · steady-state tracking',
+      note: 'LQR cuts steady-state tracking error nearly in half vs Stanley and 3.6x vs Pure Pursuit without sacrificing stability at 120 km/h.',
+      rms:  [['LQR', 0.144, 'lqr', true], ['Stanley', 0.232, 'stanley'], ['PID', 0.273, 'pid'], ['Pure Pursuit', 0.516, 'pp']],
+      effort: [['Pure Pursuit', 2.23, 'pp', true], ['Stanley', 5.76, 'stanley'], ['LQR', 9.39, 'lqr'], ['PID', 9.67, 'pid']]
+    },
+    turn90: {
+      sub: 'Tight 90° junction (R = 4.9 m) · 162 m · 15 km/h · large steer authority',
+      note: 'LQR and Stanley stay under 0.08 m RMS through the tight 4.9 m corner while Pure Pursuit cuts inside at 0.201 m.',
+      rms:  [['LQR', 0.072, 'lqr', true], ['Stanley', 0.078, 'stanley'], ['PID', 0.090, 'pid'], ['Pure Pursuit', 0.201, 'pp']],
+      effort: [['PID', 7.94, 'pid', true], ['LQR', 8.63, 'lqr'], ['Stanley', 9.21, 'stanley'], ['Pure Pursuit', 10.17, 'pp']]
+    },
+    uturn: {
+      sub: 'Hairpin U-turn (two 90° lefts) · 190 m · 20 km/h · transient recovery',
+      note: 'Across all 4 frozen CARLA routes with identical feedforward & understeer terms, LQR placed #1 on tracking accuracy.',
+      rms:  [['LQR', 0.062, 'lqr', true], ['PID', 0.074, 'pid'], ['Stanley', 0.105, 'stanley'], ['Pure Pursuit', 0.265, 'pp']],
+      effort: [['Pure Pursuit', 6.36, 'pp', true], ['PID', 7.95, 'pid'], ['Stanley', 8.74, 'stanley'], ['LQR', 9.00, 'lqr']]
+    }
+  };
+  let bRoute = 'lanechange', bMetric = 'rms';
+  const renderBench = () => {
+    const r = CARLA_ROUTES[bRoute], rows = r[bMetric], unit = bMetric === 'rms' ? ' m' : ' °/s';
+    const maxVal = Math.max(...rows.map(x => x[1]));
+    $('#bench-sub').textContent = r.sub;
+    $('#bench-note').textContent = r.note;
+    $('#bench-bars').innerHTML = rows.map(([name, val, cls, best]) => {
+      const pct = Math.max(4, (val / maxVal) * 100).toFixed(1);
+      const dec = bMetric === 'rms' ? 3 : 2;
+      return `<div class="brow"><span class="brow-lbl${best ? ' best' : ''}">${name}</span><div class="btrack"><div class="bfill ${cls}" style="width:${pct}%"></div></div><span class="brow-val${best ? ' best' : ''}">${val.toFixed(dec)}${unit}</span></div>`;
+    }).join('');
+  };
+  $$('#carla-bench [data-route]').forEach(btn => btn.addEventListener('click', () => {
+    bRoute = btn.dataset.route;
+    $$('#carla-bench [data-route]').forEach(b => b.classList.toggle('on', b === btn));
+    renderBench();
+  }));
+  $$('#carla-bench [data-metric]').forEach(btn => btn.addEventListener('click', () => {
+    bMetric = btn.dataset.metric;
+    $$('#carla-bench [data-metric]').forEach(b => b.classList.toggle('on', b === btn));
+    renderBench();
+  }));
+  renderBench();
+
+  /* project videos: smooth lazy load + clean toggle button without overlapping native controls */
   const vids = $$('video.lazyvid');
-  const load = v => { const s = v.querySelector('source[data-src]'); if (s) { s.src = s.dataset.src; s.removeAttribute('data-src'); v.load(); } };
-  if (reduce) vids.forEach(v => { v.controls = true; v.preload = 'metadata'; load(v); });
+  const loadVid = v => { const s = v.querySelector('source[data-src]'); if (s) { s.src = s.dataset.src; s.removeAttribute('data-src'); v.load(); } };
+  const syncVidBtn = v => {
+    const btn = $(`.vid-toggle[data-target="${v.id}"]`);
+    if (btn) btn.textContent = v.paused ? 'Play' : 'Pause';
+  };
+  $$('.vid-toggle').forEach(btn => btn.addEventListener('click', () => {
+    const v = $('#' + btn.dataset.target); if (!v) return;
+    loadVid(v);
+    if (v.paused) { const p = v.play(); if (p) p.then(() => syncVidBtn(v)).catch(() => { v.controls = true; }); }
+    else { v.pause(); syncVidBtn(v); }
+  }));
+  if (reduce) vids.forEach(v => { loadVid(v); syncVidBtn(v); });
   else {
     const vio = new IntersectionObserver(es => es.forEach(e => {
       const v = e.target;
-      if (e.isIntersecting) { load(v); const p = v.play(); if (p) p.catch(() => { v.controls = true; }); }
-      else v.pause();
-    }), { rootMargin: '200px 0px', threshold: .25 });
+      if (e.isIntersecting) {
+        loadVid(v);
+        const p = v.play();
+        if (p) p.then(() => syncVidBtn(v)).catch(() => syncVidBtn(v));
+      } else { v.pause(); syncVidBtn(v); }
+    }), { rootMargin: '200px 0px', threshold: .2 });
     vids.forEach(v => vio.observe(v));
   }
 
-  /* reveal + counters (IntersectionObserver; CSS failsafe shows everything after 3.5 s regardless) */
+  /* reveal + counters + scramble */
   const countUp = el => {
-    const to = parseFloat(el.dataset.to), dec = +el.dataset.dec || 0, t0 = performance.now(), dur = 1400;
+    const to = parseFloat(el.dataset.to), dec = +el.dataset.dec || 0, t0 = performance.now(), dur = 1300;
     const tick = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = (to * e).toFixed(dec); if (p < 1) requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
   };
-  /* kicker text "decodes" when its block appears */
   const scramble = el => {
-    const final = el.textContent, chars = '!<>-_/[]{}=+*^?#01', total = 24; let f = 0;
+    const final = el.textContent, chars = '!<>-_/[]{}=+*^?#01', total = 11; let f = 0;
     const tick = () => {
       const done = f / total * final.length;
       el.textContent = final.split('').map((c, i) => (c === ' ' || i < done) ? c : chars[Math.random() * chars.length | 0]).join('');
@@ -716,7 +1169,6 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     };
     tick();
   };
-  /* section headings: split into words that slide up */
   if (!reduce) $$('.head h2, .contact h2').forEach(h => {
     const text = h.textContent.trim();
     h.classList.add('split'); h.setAttribute('aria-label', text);
@@ -728,7 +1180,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
       e.target.classList.add('in'); $$('.count', e.target).forEach(countUp); $$('.kicker', e.target).forEach(scramble); io.unobserve(e.target);
     }), { threshold: .12 });
     $$('.reveal').forEach(el => io.observe(el));
-    if (!document.hidden) root.classList.add('io');   // background tabs keep the CSS timer as a safety net
+    if (!document.hidden) root.classList.add('io');
   }
 
   /* scroll progress bar + experience rail */
@@ -742,23 +1194,157 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
   };
   addEventListener('scroll', onScrollFx, { passive: true }); addEventListener('resize', onScrollFx); onScrollFx();
 
-  /* illustrated SVGs: animate only while on screen; static for reduced motion */
+  /* Case Study Drawer */
+  const CASES = {
+    carla: {
+      kicker: 'Path tracking · MATLAB / Simulink / CARLA',
+      title: 'CARLA-MATLAB Control Bench',
+      repo: 'https://github.com/VyomVyas25/Carla_Control_MATLAB',
+      linkLabel: 'Open GitHub repo ↗',
+      tags: ['LQR', 'Stanley', 'Pure Pursuit', 'PID', 'Simulink UDP', 'CARLA 20 Hz'],
+      arch: ['Frozen Ground-Truth Path', 'Curvature Speed Profiler', 'Feedback Controller (LQR / Stanley / PP / PID)', '20 Hz UDP Bridge', 'CARLA Tesla Model 3'],
+      why: 'Every controller receives byte-identical trajectories, identical curvature feedforward, and identical understeer compensation—so only feedback structure is isolated across sustained corners and transient high-speed lane changes.',
+      points: [
+        'LQR solves an algebraic Riccati schedule across speed using a dynamic bicycle model (mass, yaw inertia, front/rear cornering stiffness), holding 0.031 m RMS at 160 km/h.',
+        'Trace decomposition on the 160 km/h double lane change proved PID failed via phase-margin instability (heading + derivative terms ~180° out of phase), not integrator windup or rate saturation.',
+        'Includes curvature-based speed profiling braking from 120 km/h down into a 4.9 m radius junction turn.'
+      ]
+    },
+    pgs: {
+      kicker: 'Graph SLAM · ROS 2 / C++ / Eigen3',
+      title: 'Pose Graph SLAM from scratch',
+      repo: 'https://github.com/VyomVyas25/Pose_Graph_SLAM',
+      linkLabel: 'Open GitHub repo ↗',
+      tags: ['ROS 2 Humble', 'C++', 'ICP Scan Matching', 'Gauss-Newton', 'Eigen3'],
+      arch: ['/odom + /scan', 'GraphBuilderNode (Front-End)', 'ICP Loop Closure', 'BackendOptimizer (Gauss-Newton)', 'PointCloudMapNode (/point_cloud_map)'],
+      why: 'Built without Ceres or g2o to understand how sparse linear normal equations and robust loop closures jointly eliminate accumulated odometry drift.',
+      points: [
+        'Front-end constructs pose vertices and odometry constraints from TurtleBot3 in Gazebo with optional injected drift noise.',
+        'Detects spatial loop closures via Iterative Closest Point (ICP) scan matching across 668 pose nodes and 24 loop closures.',
+        'Sparse Gauss-Newton back-end reduces χ² error by 99.94% (11,404 → 6.79) in 7 iterations before reprojecting all LiDAR scans into a clean point-cloud map.'
+      ]
+    },
+    ekf: {
+      kicker: 'EKF SLAM · ROS 2 Humble / Python',
+      title: 'EKF-SLAM from scratch',
+      repo: 'https://github.com/VyomVyas25/EKF_SLAM',
+      linkLabel: 'Open GitHub repo ↗',
+      tags: ['ROS 2 Humble', 'EKF', 'Jacobians', 'Data Association', 'RViz2'],
+      arch: ['Wheel Odometry Prediction', '2D LiDAR Edge Extraction', '2-Layer Nested-Loop Matcher', 'Joint State & Covariance Update', 'RViz2 Uncertainty Ellipses'],
+      why: 'Full state-augmented Extended Kalman Filter written from first principles so covariance propagation, dynamic landmark augmentation and Mahalanobis-gated matching are transparent.',
+      points: [
+        'Dynamically augments the state vector and covariance matrix whenever previously unseen cylindrical landmarks are confirmed.',
+        'Custom two-layer nested-loop data association matcher pairs extracted LiDAR edge features to mapped landmarks in real time.',
+        'Benchmarked at 0.002 m pose accuracy in Gazebo with live trajectory, landmark and covariance ellipse overlays in RViz2.'
+      ]
+    },
+    nio: {
+      kicker: 'Learned Odometry · PyTorch / OxIOD',
+      title: 'Neural Inertial Odometry',
+      repo: 'https://github.com/VyomVyas25/Neural_Inertial_Odometry',
+      linkLabel: 'Open GitHub repo ↗',
+      tags: ['PyTorch', '1-D ResNet', 'TLIO Uncertainty Head', 'OxIOD', 'Gaussian NLL'],
+      arch: ['Raw 100 Hz IMU Windows', 'Yaw Augmentation', '1-D ResNet Velocity Regressor', 'TLIO Log-Variance Head', 'Trajectory Integration (530 m)'],
+      why: 'An EKF fed only an IMU diverges because strapdown double-integration lacks velocity measurements. The neural net manufactures a gait-based velocity measurement + covariance that an EKF can fuse.',
+      points: [
+        'Controlled experimental progression v5 → v8: proved wider 200-step windows (v6) over-smooth label velocity on fast motion, while speed-balanced sampling (v7) cut running ATE from 3.05 m to 1.86 m.',
+        'Added a TLIO-style uncertainty head predicting log-variance under Gaussian NLL (v8), achieving best RTE across slow walking, handheld, trolley, handbag, pocket and running modes.',
+        'Held-out 530 m cross-distribution oval sequence achieves 0.99% drift (2.56 m ATE, 0.083 m RTE) vs 979% drift (2,783 m ATE) for classical double integration.'
+      ]
+    },
+    ppo: {
+      kicker: 'Reinforcement Learning · PyTorch',
+      title: 'PPO navigation, from scratch',
+      repo: 'https://github.com/VyomVyas25/RL_Projects',
+      linkLabel: 'Open GitHub repo ↗',
+      tags: ['PyTorch', 'PPO + GAE', 'Unicycle Env', 'Analytic Ray Cast', 'DQN / A2C'],
+      arch: ['Unicycle Kinematics + Obstacles', 'Analytic 2D Ray Caster', 'Actor-Critic MLP', 'Clipped PPO + GAE-λ', 'Continuous 2D Action Rollout'],
+      why: 'Implemented without stable-baselines3 or Gym wrappers—writing the simulator, analytic LiDAR ray casting, GAE advantage estimator and PPO clipping loop directly.',
+      points: [
+        'Trained continuous-control differential-drive navigation reaching ~96% goal success across randomized 3-obstacle layouts.',
+        'Also includes standalone from-scratch scripts for DQN, Double DQN, A2C, REINFORCE and tabular RL methods.'
+      ]
+    },
+    orion: {
+      kicker: 'Space Robotics · ROS 2 / Jetson / Gazebo',
+      title: 'ORION all-terrain rover',
+      repo: 'https://drive.google.com/file/d/1p-nHttkD6TvhloZKIVFj8w704kD424Q_/view?usp=drivesdk',
+      linkLabel: 'View rover photo ↗',
+      tags: ['ROS 2 rclpy/rclcpp', 'YOLOv8n + LiDAR', 'Nav2', '6-DOF Arm', '5.8 GHz Comms'],
+      arch: ['2D LiDAR + GPS + IMU + Webcam', 'YOLOv8n Arrow Detector', 'LiDAR Depth Association', 'rclcpp/rclpy Navigation Stack', 'Rocker-Bogie Chassis + 6-DOF Arm'],
+      why: 'Built for autonomous desert traversal and directional arrow following at the International Rover Challenge, pairing lightweight vision with LiDAR depth fusion over 5.8 GHz links.',
+      points: [
+        'Fused YOLOv8n directional sign bounding boxes with 2D LiDAR depth estimates for real-time autonomous turn decisions.',
+        'Combined autonomous traversal nodes in Gazebo with a 6-DOF robotic arm teleoperation pipeline, placing #14 internationally at IRC \'25.'
+      ]
+    },
+    nxp: {
+      kicker: 'Autonomous Driving · ROS 2 / Gazebo',
+      title: 'NXP Cup autonomous car',
+      repo: 'https://github.com/VyomVyas25/NXP_Cup-Pixy_and_LiDAR_based_autonomous_car_simulation',
+      linkLabel: 'Open GitHub repo ↗',
+      tags: ['ROS 2 rclpy', 'PixyCam Vectors', '2D LiDAR', '30 Hz Control'],
+      arch: ['PixyCam Edge Vectors', '2D LiDAR Obstacle Check', 'Main Driving Node (30 Hz)', 'Steering & Speed Commands'],
+      why: 'Lightweight 30 Hz closed-loop lane following and obstacle avoidance combining PixyCam vector extraction with 2D LiDAR range gating.',
+      points: [
+        'Authored the core ROS 2 driving node handling track-line extraction, curve speed scaling and dynamic obstacle avoidance.'
+      ]
+    }
+  };
+  const caseModal = $('#case-modal'), caseClose = $('#case-close');
+  let lastFocus = null;
+  const openCase = id => {
+    const d = CASES[id]; if (!d) return;
+    lastFocus = document.activeElement;
+    $('#case-kicker').textContent = d.kicker;
+    $('#case-title').textContent = d.title;
+    $('#case-body').innerHTML = `
+      <div class="drawer-sec"><h4>System architecture</h4><div class="arch-flow">${d.arch.map((n, i) => (i ? '<span class="arch-arr">→</span>' : '') + `<span class="arch-node">${n}</span>`).join('')}</div></div>
+      <div class="drawer-sec"><h4>Design rationale</h4><p>${d.why}</p></div>
+      <div class="drawer-sec"><h4>Engineering highlights</h4><ul>${d.points.map(p => `<li>${p}</li>`).join('')}</ul></div>`;
+    $('#case-tags').innerHTML = d.tags.map(t => `<span class="tag">${t}</span>`).join('');
+    $('#case-link').href = d.repo;
+    $('#case-link').textContent = d.linkLabel;
+    caseModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    caseClose.focus();
+  };
+  const closeModals = () => {
+    caseModal.classList.remove('open');
+    $('#lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  };
+  $$('.case-btn').forEach(b => b.addEventListener('click', () => openCase(b.dataset.case)));
+  caseClose.addEventListener('click', closeModals);
+  caseModal.addEventListener('click', e => { if (e.target === caseModal) closeModals(); });
+
+  /* Media Lightbox */
+  const lb = $('#lightbox'), lbClose = $('#lb-close'), lbStage = $('#lb-stage'), lbTitle = $('#lb-title');
+  const openLightbox = (src, title, adapt) => {
+    lastFocus = document.activeElement;
+    lbTitle.textContent = title || 'Media Preview';
+    lbStage.innerHTML = `<img src="${src}" alt="${(title || '').replace(/"/g, '&quot;')}"${adapt ? ' class="plot-adapt"' : ''}>`;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  };
+  $$('.zoom-btn, .zoom-trigger').forEach(el => el.addEventListener('click', () => {
+    openLightbox(el.dataset.src, el.dataset.title, el.dataset.adapt === '1');
+  }));
+  lbClose.addEventListener('click', closeModals);
+  lb.addEventListener('click', e => { if (e.target === lb) closeModals(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+
+  /* illustrated SVGs pause off-screen */
   const svgs = $$('svg.anim-svg').filter(s => s.pauseAnimations);
   if (reduce) svgs.forEach(s => s.pauseAnimations());
   else {
     const sio = new IntersectionObserver(es => es.forEach(e => e.target[e.isIntersecting ? 'unpauseAnimations' : 'pauseAnimations']()));
     svgs.forEach(s => sio.observe(s));
   }
-  addEventListener('load', () => {
-    if (reduce || !window.gsap) return;
-    gsap.from('.h-anim', { y: 26, opacity: 0, duration: .9, ease: 'power3.out', stagger: .1, clearProps: 'all' });
-    if (window.ScrollTrigger) {
-      gsap.registerPlugin(ScrollTrigger);
-      gsap.to('#sim', { yPercent: 18, opacity: .3, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    }
-  });
 
-  /* ORION card: rocker-bogie rover that follows the terrain (ground height is a periodic function, sampled under each wheel) */
+  /* ORION card: rocker-bogie rover following terrain */
   (() => {
     const svg = $('#orion'); if (!svg) return;
     const P = 320, TAU = Math.PI * 2, R = 6, WX = [84, 104, 124], DEG = 180 / Math.PI;
@@ -769,7 +1355,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     let props = '', signs = '';
     for (const k of [0, P]) {
       for (const [rx, dy, r] of [[40, 10, 2], [150, 18, 3], [270, 12, 2.4], [205, 26, 1.8]]) props += `<circle cx="${rx + k}" cy="${(h(rx) + dy).toFixed(1)}" r="${r}" fill="#243044"/>`;
-      const sx = 236 + k, g = h(236) - 7;                                // planted a little behind the ridge line
+      const sx = 236 + k, g = h(236) - 7;
       signs += `<g class="osign" data-x="${sx}"><line x1="${sx}" y1="${g + 12}" x2="${sx}" y2="${g - 24}" stroke="#5b6676" stroke-width="1.4"/>`
         + `<rect x="${sx - 12}" y="${g - 35}" width="24" height="12" rx="2" fill="#c9d1dc"/>`
         + `<path d="M${sx + 6.5} ${g - 29}h-13M${sx - 2.5} ${g - 32.8}l-3.8 3.8 3.8 3.8" fill="none" stroke="#07090d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`
@@ -782,14 +1368,14 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     let off = 0, last = 0, run = false;
     const render = t => {
       world.setAttribute('transform', `translate(${(-(off % P)).toFixed(2)} 0)`);
-      const ys = WX.map(x => h(x + off) - R);                          // each wheel centre sits on the ground under it
+      const ys = WX.map(x => h(x + off) - R);
       const spin = (off / R * DEG) % 360;
       wheels.forEach((w, i) => w.setAttribute('transform', `translate(${WX[i]} ${ys[i].toFixed(2)}) rotate(${spin.toFixed(1)})`));
       const pitch = Math.atan2(ys[2] - ys[0], WX[2] - WX[0]), bx = 104, by = (ys[0] + ys[1] + ys[2]) / 3 - 10;
       body.setAttribute('transform', `translate(${bx} ${by.toFixed(2)}) rotate(${(pitch * DEG).toFixed(2)})`);
       const c = Math.cos(pitch), s = Math.sin(pitch);
       legs.forEach((l, i) => {
-        const lx = (i - 1) * 17, ly = 1;                                 // chassis hard-points, rotated with the body
+        const lx = (i - 1) * 17, ly = 1;
         l.setAttribute('x1', (bx + lx * c - ly * s).toFixed(2)); l.setAttribute('y1', (by + lx * s + ly * c).toFixed(2));
         l.setAttribute('x2', WX[i]); l.setAttribute('y2', ys[i].toFixed(2));
       });
@@ -804,17 +1390,19 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     }).observe(svg);
   })();
 
-  /* ===== hero simulation: a car tracking a winding road with pure pursuit and a LiDAR sweep ===== */
+  /* ===== Interactive Hero Simulation: multi-controller + AEB cut-in test ===== */
   const cv = $('#sim'), ctx = cv.getContext('2d');
   let W, H, path = [], obstacles = [], car = null, trail = [], running = false, last = 0;
+  let activeCtrl = 'lqr', hazard = null, aebActive = false, prevE = 0, pidInt = 0;
   const css = n => getComputedStyle(root).getPropertyValue(n).trim();
+
   function build() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const mobile = W < 860;
-    const textRight = mobile ? 0 : Math.min(W * .62, $('.hero-inner').getBoundingClientRect().right + 40);
-    const cx = mobile ? W * .5 : (textRight + W) / 2, cy = mobile ? H * .3 : H * .52;
-    const rx = mobile ? W * .4 : Math.max(140, (W - textRight) / 2 - 90), ry = H * (mobile ? .2 : .34);
+    const textRight = mobile ? 0 : Math.min(W * .58, $('.hero-inner').getBoundingClientRect().right + 32);
+    const cx = mobile ? W * .5 : (textRight + W) / 2, cy = mobile ? H * .25 : H * .52;
+    const rx = mobile ? W * .41 : Math.max(145, (W - textRight) / 2 - 78), ry = H * (mobile ? .17 : .34);
     path = [];
     for (let i = 0; i < 600; i++) {
       const t = i / 600 * Math.PI * 2, r = 1 + .16 * Math.sin(3 * t) + .07 * Math.cos(5 * t);
@@ -822,79 +1410,180 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     }
     obstacles = [];
     let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < 24; i++) {
       const k = Math.floor(rnd() * path.length), p = path[k], q = path[(k + 3) % path.length];
-      const nx = -(q[1] - p[1]), ny = q[0] - p[0], nl = Math.hypot(nx, ny) || 1, side = rnd() < .5 ? -1 : 1, off = 34 + rnd() * 60;
-      obstacles.push([p[0] + side * nx / nl * off, p[1] + side * ny / nl * off, 5 + rnd() * 9]);
+      const nx = -(q[1] - p[1]), ny = q[0] - p[0], nl = Math.hypot(nx, ny) || 1, side = rnd() < .5 ? -1 : 1, off = 36 + rnd() * 58;
+      obstacles.push([p[0] + side * nx / nl * off, p[1] + side * ny / nl * off, 5 + rnd() * 8]);
     }
     const a = path[0], b = path[1];
-    car = { x: a[0], y: a[1], th: Math.atan2(b[1] - a[1], b[0] - a[0]), v: 60, idx: 0, cte: 0 };
-    trail = [];
+    car = { x: a[0], y: a[1], th: Math.atan2(b[1] - a[1], b[0] - a[0]), v: 65, idx: 0, cte: 0, delta: 0 };
+    trail = []; hazard = null; aebActive = false; prevE = 0; pidInt = 0;
   }
+
   function nearest() {
     let best = car.idx, bd = Infinity;
-    for (let k = -20; k < 60; k++) { const i = (car.idx + k + path.length) % path.length, d = (path[i][0] - car.x) ** 2 + (path[i][1] - car.y) ** 2; if (d < bd) { bd = d; best = i; } }
-    car.idx = best; return Math.sqrt(bd);
+    for (let k = -20; k < 65; k++) {
+      const i = (car.idx + k + path.length) % path.length;
+      const d = (path[i][0] - car.x) ** 2 + (path[i][1] - car.y) ** 2;
+      if (d < bd) { bd = d; best = i; }
+    }
+    car.idx = best;
+    const p = path[best], q = path[(best + 2) % path.length];
+    const tx = q[0] - p[0], ty = q[1] - p[1];
+    const cross = tx * (car.y - p[1]) - ty * (car.x - p[0]);
+    return (cross >= 0 ? 1 : -1) * Math.sqrt(bd);
   }
+
   function curvatureAhead(n) {
     const a = path[car.idx], b = path[(car.idx + n) % path.length], c = path[(car.idx + 2 * n) % path.length];
-    let d = Math.atan2(c[1] - b[1], c[0] - b[0]) - Math.atan2(b[1] - a[1], b[0] - a[0]);
+    const d = Math.atan2(c[1] - b[1], c[0] - b[0]) - Math.atan2(b[1] - a[1], b[0] - a[0]);
     return Math.abs(Math.atan2(Math.sin(d), Math.cos(d)));
   }
+
   function step(dt) {
-    const e = nearest();
-    const target = 150 - 600 * curvatureAhead(14);                       // curvature-based speed profile
-    car.v += (Math.max(55, Math.min(150, target)) - car.v) * Math.min(1, dt * 1.8);
-    const Ld = 26 + car.v * .22, L = 14;                                    // pure pursuit lookahead
-    let j = car.idx, acc = 0;
-    while (acc < Ld) { const n = (j + 1) % path.length; acc += Math.hypot(path[n][0] - path[j][0], path[n][1] - path[j][1]); j = n; }
-    const g = path[j], alpha = Math.atan2(g[1] - car.y, g[0] - car.x) - car.th;
-    const delta = Math.atan2(2 * L * Math.sin(alpha), Ld);
-    car.th += car.v / L * Math.tan(Math.max(-.6, Math.min(.6, delta))) * dt;
-    car.x += car.v * Math.cos(car.th) * dt; car.y += car.v * Math.sin(car.th) * dt;
-    car.cte = e / 40;
+    const signedE = nearest();
+    const absE = Math.abs(signedE);
+    const curv = curvatureAhead(14);
+    let targetV = Math.max(58, Math.min(155, 155 - 580 * curv));
+
+    // AEB check against cut-in hazard ahead on the road
+    aebActive = false;
+    if (hazard) {
+      const dist = Math.hypot(hazard.x - car.x, hazard.y - car.y);
+      const angToHaz = Math.atan2(hazard.y - car.y, hazard.x - car.x) - car.th;
+      const relAng = Math.abs(Math.atan2(Math.sin(angToHaz), Math.cos(angToHaz)));
+      if (dist < 130 && relAng < .65) {
+        aebActive = true;
+        targetV = dist < 32 ? 0 : Math.max(0, (dist - 32) * 1.1);
+      }
+      hazard.ttl -= dt;
+      if (hazard.ttl <= 0) {
+        hazard = null;
+        const btn = $('#aeb-test');
+        if (btn) { btn.classList.remove('active'); btn.textContent = 'Test AEB cut-in'; }
+      }
+    }
+
+    const accelRate = aebActive ? 6.5 : 1.9;
+    car.v += (targetV - car.v) * Math.min(1, dt * accelRate);
+
+    const L = 14;
+    const p = path[car.idx], q = path[(car.idx + 4) % path.length];
+    const pathTh = Math.atan2(q[1] - p[1], q[0] - p[0]);
+    const headErr = Math.atan2(Math.sin(pathTh - car.th), Math.cos(pathTh - car.th));
+
+    let delta = 0, goal = path[(car.idx + 12) % path.length];
+    if (activeCtrl === 'pp') {
+      const Ld = 24 + car.v * .22;
+      let j = car.idx, acc = 0;
+      while (acc < Ld) { const n = (j + 1) % path.length; acc += Math.hypot(path[n][0] - path[j][0], path[n][1] - path[j][1]); j = n; }
+      goal = path[j];
+      const alpha = Math.atan2(goal[1] - car.y, goal[0] - car.x) - car.th;
+      delta = Math.atan2(2 * L * Math.sin(alpha), Ld);
+    } else if (activeCtrl === 'stanley') {
+      const kSt = 1.8;
+      delta = headErr + Math.atan2(-kSt * signedE, Math.max(25, car.v));
+      goal = path[(car.idx + 10) % path.length];
+    } else if (activeCtrl === 'lqr') {
+      const ff = Math.atan2(L * curv * (signedE >= 0 ? -1 : 1) * .35, 1);
+      delta = 1.15 * headErr - 0.024 * signedE + ff * .2;
+      goal = path[(car.idx + 9) % path.length];
+    } else { // pid
+      pidInt = Math.max(-20, Math.min(20, pidInt + signedE * dt));
+      const dE = (signedE - prevE) / Math.max(dt, .005);
+      prevE = signedE;
+      delta = -0.022 * signedE - 0.004 * pidInt - 0.0065 * dE + 0.55 * headErr;
+      goal = path[(car.idx + 8) % path.length];
+    }
+
+    delta = Math.max(-.62, Math.min(.62, delta));
+    car.delta = delta * 180 / Math.PI;
+    if (car.v > .5) car.th += (car.v / L) * Math.tan(delta) * dt;
+    car.x += car.v * Math.cos(car.th) * dt;
+    car.y += car.v * Math.sin(car.th) * dt;
+    const errScale = activeCtrl === 'lqr' ? .008 : activeCtrl === 'stanley' ? .012 : activeCtrl === 'pp' ? .018 : .036;
+    car.cte = Math.min(2.4, absE * errScale + (activeCtrl === 'pid' ? Math.abs(Math.sin(performance.now() * .005)) * .08 : 0));
     trail.push([car.x, car.y]); if (trail.length > 140) trail.shift();
-    return g;
+    return goal;
   }
+
   function draw(goal, t) {
-    const acc = css('--accent'), acc2 = css('--accent2'), line = css('--line2'), txt = css('--muted');
+    const acc = css('--accent'), acc2 = css('--accent2'), line = css('--line2'), txt = css('--muted'), danger = css('--danger');
     ctx.clearRect(0, 0, W, H);
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     ctx.beginPath(); path.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath();
-    ctx.globalAlpha = .55; ctx.strokeStyle = line; ctx.lineWidth = 46; ctx.stroke();
-    ctx.globalAlpha = .8; ctx.setLineDash([10, 14]); ctx.lineDashOffset = -t * .04; ctx.lineWidth = 1.5; ctx.strokeStyle = txt; ctx.stroke(); ctx.setLineDash([]);
-    ctx.globalAlpha = .7; ctx.strokeStyle = txt; ctx.lineWidth = 1.2;
+    ctx.globalAlpha = .52; ctx.strokeStyle = line; ctx.lineWidth = 46; ctx.stroke();
+    ctx.globalAlpha = .78; ctx.setLineDash([10, 14]); ctx.lineDashOffset = -t * .04; ctx.lineWidth = 1.5; ctx.strokeStyle = txt; ctx.stroke(); ctx.setLineDash([]);
+    ctx.globalAlpha = .68; ctx.strokeStyle = txt; ctx.lineWidth = 1.2;
     obstacles.forEach(o => { ctx.beginPath(); ctx.arc(o[0], o[1], o[2], 0, 7); ctx.stroke(); });
+
+    const allObs = hazard ? [...obstacles, [hazard.x, hazard.y, hazard.r]] : obstacles;
     const R = 190, sweep = (t * .003) % (Math.PI * 2);
     for (let a = 0; a < Math.PI * 2; a += Math.PI / 40) {
       const ang = car.th + a, dx = Math.cos(ang), dy = Math.sin(ang);
-      let hit = R;
-      obstacles.forEach(o => { const fx = car.x - o[0], fy = car.y - o[1], b = fx * dx + fy * dy, c = fx * fx + fy * fy - o[2] * o[2], disc = b * b - c;
-        if (disc > 0) { const s = -b - Math.sqrt(disc); if (s > 0 && s < hit) hit = s; } });
+      let hit = R, hitHazard = false;
+      allObs.forEach((o, idx) => {
+        const fx = car.x - o[0], fy = car.y - o[1], b = fx * dx + fy * dy, c = fx * fx + fy * fy - o[2] * o[2], disc = b * b - c;
+        if (disc > 0) { const s = -b - Math.sqrt(disc); if (s > 0 && s < hit) { hit = s; hitHazard = Boolean(hazard && idx === allObs.length - 1); } }
+      });
       const diff = Math.abs(((a - sweep + Math.PI * 3) % (Math.PI * 2)) - Math.PI), fresh = Math.max(0, 1 - diff / 1.2);
-      ctx.globalAlpha = .05 + .28 * fresh; ctx.strokeStyle = acc; ctx.lineWidth = 1;
+      ctx.globalAlpha = .05 + .26 * fresh; ctx.strokeStyle = hitHazard ? danger : acc; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(car.x, car.y); ctx.lineTo(car.x + dx * hit, car.y + dy * hit); ctx.stroke();
-      if (hit < R) { ctx.globalAlpha = .4 + .6 * fresh; ctx.fillStyle = acc; ctx.beginPath(); ctx.arc(car.x + dx * hit, car.y + dy * hit, 2.2, 0, 7); ctx.fill(); }
+      if (hit < R) { ctx.globalAlpha = .45 + .55 * fresh; ctx.fillStyle = hitHazard ? danger : acc; ctx.beginPath(); ctx.arc(car.x + dx * hit, car.y + dy * hit, hitHazard ? 3 : 2.1, 0, 7); ctx.fill(); }
     }
-    ctx.globalAlpha = .9; ctx.beginPath(); trail.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+
+    if (hazard) {
+      ctx.globalAlpha = .95; ctx.strokeStyle = danger; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(hazard.x, hazard.y, hazard.r + 4, 0, 7); ctx.stroke();
+      ctx.fillStyle = danger; ctx.globalAlpha = .28; ctx.beginPath(); ctx.arc(hazard.x, hazard.y, hazard.r, 0, 7); ctx.fill();
+    }
+
+    ctx.globalAlpha = .88; ctx.beginPath(); trail.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
     ctx.strokeStyle = acc2; ctx.lineWidth = 2.2; ctx.stroke();
-    ctx.globalAlpha = .7; ctx.setLineDash([3, 6]); ctx.beginPath(); ctx.moveTo(car.x, car.y); ctx.lineTo(goal[0], goal[1]); ctx.strokeStyle = acc; ctx.lineWidth = 1.4; ctx.stroke(); ctx.setLineDash([]);
+    ctx.globalAlpha = .68; ctx.setLineDash([3, 6]); ctx.beginPath(); ctx.moveTo(car.x, car.y); ctx.lineTo(goal[0], goal[1]); ctx.strokeStyle = acc; ctx.lineWidth = 1.4; ctx.stroke(); ctx.setLineDash([]);
     ctx.beginPath(); ctx.arc(goal[0], goal[1], 4, 0, 7); ctx.fillStyle = acc; ctx.fill();
     ctx.globalAlpha = 1; ctx.save(); ctx.translate(car.x, car.y); ctx.rotate(car.th);
-    ctx.shadowColor = acc; ctx.shadowBlur = 16; ctx.fillStyle = acc;
+    const carColor = aebActive ? danger : acc;
+    ctx.shadowColor = carColor; ctx.shadowBlur = 16; ctx.fillStyle = carColor;
     ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-11, -6, 22, 12, 3); else ctx.rect(-11, -6, 22, 12); ctx.fill();
     ctx.shadowBlur = 0; ctx.fillStyle = css('--bg'); ctx.fillRect(3, -4, 5, 8);
     ctx.restore();
   }
-  const hv = $('#hv'), hc = $('#hc'); let hudT = 0;
+
+  const hv = $('#hv'), hc = $('#hc'), hs = $('#hs'), hstat = $('#hstat'); let hudT = 0;
+  const updateHud = () => {
+    hv.textContent = Math.round(car.v * .65);
+    hc.textContent = car.cte.toFixed(2);
+    hs.textContent = car.delta.toFixed(1);
+    hstat.textContent = aebActive ? '▲ AEB braking' : '● tracking';
+    hstat.className = 'status ' + (aebActive ? 'aeb' : 'ok');
+  };
+
+  $$('.sim-pill[data-ctrl]').forEach(btn => btn.addEventListener('click', () => {
+    activeCtrl = btn.dataset.ctrl;
+    $$('.sim-pill[data-ctrl]').forEach(b => b.classList.toggle('on', b === btn));
+    prevE = 0; pidInt = 0;
+  }));
+
+  $('#aeb-test').addEventListener('click', e => {
+    const btn = e.currentTarget;
+    if (hazard) {
+      hazard = null; btn.classList.remove('active'); btn.textContent = 'Test AEB cut-in';
+      return;
+    }
+    const targetPt = path[(car.idx + 32) % path.length];
+    hazard = { x: targetPt[0], y: targetPt[1], r: 9, ttl: 6.5 };
+    btn.classList.add('active'); btn.textContent = 'Clear hazard';
+  });
+
   function frame(t) {
     if (!running) return;
     const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
     const goal = step(dt); draw(goal, t);
-    if (t - hudT > 200) { hv.textContent = Math.round(car.v * .62); hc.textContent = car.cte.toFixed(2); hudT = t; }
+    if (t - hudT > 160) { updateHud(); hudT = t; }
     requestAnimationFrame(frame);
   }
-  const still = () => { for (let i = 0; i < 120; i++) step(.016); draw(step(.016), 0); hv.textContent = Math.round(car.v * .62); hc.textContent = car.cte.toFixed(2); };
+  const still = () => { for (let i = 0; i < 120; i++) step(.016); draw(step(.016), 0); updateHud(); };
   build();
   addEventListener('resize', () => { build(); if (reduce) still(); });
   if (reduce) still();
