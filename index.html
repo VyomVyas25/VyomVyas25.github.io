@@ -465,6 +465,12 @@ footer .top-link:hover{color:var(--accent)}
 .arch-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-family:var(--mono);font-size:12px}
 .arch-node{padding:6px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--text)}
 .arch-arr{color:var(--accent)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.bench-table{width:100%;min-width:460px;border-collapse:collapse;font-size:13px}
+.bench-table th,.bench-table td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);color:var(--muted)}
+.bench-table th{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.9px;color:var(--dim);background:var(--panel)}
+.bench-table tr:last-child td{border-bottom:0}
+.bench-table td.hi{color:var(--accent);font-weight:600}
 .drawer-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
 
 .lightbox-box{width:min(1040px,100%);max-height:92svh;background:var(--panel);border:1px solid var(--line2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;animation:popIn .24s cubic-bezier(.2,.7,.2,1)}
@@ -563,7 +569,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
 <div class="wrap">
   <div class="stats reveal" aria-label="Key results">
     <div class="stat"><div class="n"><span class="count" data-to="0.031" data-dec="3">0.031</span><small>m</small></div><div class="l">RMS cross-track error at 160 km/h (LQR)</div></div>
-    <div class="stat"><div class="n"><span class="count" data-to="99.94" data-dec="2">99.94</span><small>%</small></div><div class="l">χ² error reduction, Pose Graph SLAM</div></div>
+    <div class="stat"><div class="n"><span class="count" data-to="2.4" data-dec="1">2.4</span><small>cm</small></div><div class="l">180 m loop ATE from 7.8 m drift (Pose Graph SLAM)</div></div>
     <div class="stat"><div class="n">15<span class="arrow">→</span><span class="count" data-to="2" data-dec="0">2</span><small>cm/m</small></div><div class="l">odometry drift on a warehouse robot</div></div>
     <div class="stat"><div class="n"><span class="count" data-to="145" data-dec="0">145</span></div><div class="l">ODD elements turned into test scenarios</div></div>
   </div>
@@ -736,15 +742,19 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
             </video>
           </div>
         </div>
-        <div class="cat">Graph SLAM · ROS 2 / C++</div>
+        <div class="cat">Graph SLAM v2 · ROS 2 / C++</div>
         <h3>Pose Graph SLAM from scratch</h3>
-        <p>2D LiDAR and odometry pose graph with ICP scan matching for loop closure, optimised with sparse Gauss-Newton on TurtleBot3 in Gazebo to snap drifted trajectories back into alignment.</p>
-        <div class="metric"><div><b>99.94%</b><span>χ² reduction (11,404 → 6.79)</span></div><div><b>668</b><span>pose nodes, 24 loop closures</span></div></div>
+        <p>2D LiDAR pose graph with point-to-line ICP, correlative + Cauchy loop closures, Gauss-Newton / LM and a free-space dynamic-object filter—cutting a 180 m loop from 7.8 m odometry drift to 2.4 cm ATE and outperforming tuned slam_toolbox on map fidelity.</p>
+        <div class="metric">
+          <div><b>2.4 cm</b><span>180 m loop ATE from 7.8 m drift (8 ms / 1,100 nodes)</span></div>
+          <div><b>2.6 cm</b><span>moving-object ATE (vs 23.0 cm unfiltered)</span></div>
+          <div><b>2.8 cm</b><span>map error vs 4.3 cm tuned slam_toolbox (99.5% vs 97.7%)</span></div>
+        </div>
         <div class="foot">
-          <div class="tags"><span class="tag">ICP</span><span class="tag">Gauss-Newton</span><span class="tag">Eigen3</span></div>
+          <div class="tags"><span class="tag">PL-ICP</span><span class="tag">GN / LM</span><span class="tag">Eigen3</span></div>
           <div class="card-links">
             <button type="button" class="case-btn" data-case="pgs">Architecture &amp; notes</button>
-            <a class="go" href="https://github.com/VyomVyas25/Pose_Graph_SLAM" target="_blank" rel="noopener">Code <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+            <a class="go" href="https://github.com/VyomVyas25/Pose_Graph_SLAM/tree/frontend-fixes" target="_blank" rel="noopener">frontend-fixes <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
           </div>
         </div>
       </article>
@@ -1144,8 +1154,8 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     },
     localize: {
       label: '02 · Localize',
-      text: 'Built EKF-SLAM (0.002 m Gazebo accuracy), C++ Pose Graph SLAM with ICP loop closures (99.94% χ² drop), warehouse EKF tuning (15 → 2 cm/m drift) and learned 1-D ResNet odometry.',
-      tags: ['Pose Graph SLAM', 'EKF-SLAM', 'ICP Loop Closure', 'Neural Odometry'],
+      text: 'Built EKF-SLAM (0.002 m Gazebo accuracy), C++ Pose Graph SLAM v2 with PL-ICP, Cauchy loop closures & dynamic filtering (7.8 m → 2.4 cm ATE on 180 m loop; 99.5% vs 97.7% map accuracy vs tuned slam_toolbox), warehouse EKF tuning and 1-D ResNet odometry.',
+      tags: ['Pose Graph SLAM v2', 'Point-to-Line ICP', 'Dynamic Filtering', 'EKF & Neural Odom'],
       href: '#projects', linkText: 'Inspect SLAM projects →'
     },
     predict: {
@@ -1476,18 +1486,29 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
       ]
     },
     pgs: {
-      kicker: 'Graph SLAM · ROS 2 / C++ / Eigen3',
+      kicker: 'Graph SLAM v2 · ROS 2 / C++ / Eigen3 · frontend-fixes',
       title: 'Pose Graph SLAM from scratch',
-      repo: 'https://github.com/VyomVyas25/Pose_Graph_SLAM',
-      linkLabel: 'Open GitHub repo ↗',
-      tags: ['ROS 2 Humble', 'C++', 'ICP Scan Matching', 'Gauss-Newton', 'Eigen3'],
-      arch: ['/odom + /scan', 'GraphBuilderNode (Front-End)', 'ICP Loop Closure', 'BackendOptimizer (Gauss-Newton)', 'PointCloudMapNode (/point_cloud_map)'],
-      why: 'Built without Ceres or g2o to understand how sparse linear normal equations and robust loop closures jointly eliminate accumulated odometry drift.',
+      repo: 'https://github.com/VyomVyas25/Pose_Graph_SLAM/tree/frontend-fixes',
+      linkLabel: 'Open frontend-fixes branch ↗',
+      tags: ['ROS 2 Humble', 'C++', 'Point-to-Line ICP', 'Gauss-Newton / LM', 'Cauchy Kernel', 'Eigen3'],
+      arch: ['/odom + /scan (TF + deskew)', 'Free-Space Filter (/moving_points)', 'GraphBuilderNode (PL-ICP + Correlative LC)', 'BackendOptimizer (GN / LM + Cauchy)', 'PointCloudMapNode (map → odom TF)'],
+      why: 'Built without Ceres or g2o to own the sparse normal-equation solver and scan-matching front end. Testing also revealed that v1’s noise:=true demo (99.94% χ² drop) perturbed initial estimates without drifting edges—prompting the v2 front-end, dynamic-filter and solver overhaul on frontend-fixes.',
       points: [
-        'Front-end constructs pose vertices and odometry constraints from TurtleBot3 in Gazebo with optional injected drift noise.',
-        'Detects spatial loop closures via Iterative Closest Point (ICP) scan matching across 668 pose nodes and 24 loop closures.',
-        'Sparse Gauss-Newton back-end reduces χ² error by 99.94% (11,404 → 6.79) in 7 iterations before reprojecting all LiDAR scans into a clean point-cloud map.'
-      ]
+        'Point-to-line ICP achieves 1.3 mm median error in 0.6 ms (vs 6.9 mm point-to-point where an rms gate rejected 73% of valid matches); correlative search + PL-ICP recovers 98–100% of loop closures from 0.5 m / 0.3 rad offsets with 0 false matches.',
+        'Gauss-Newton with Levenberg-Marquardt fallback, warm starts and Cauchy loop-closure kernels solves 1,100-node graphs in 8 ms mean (34 ms max) and eliminates v1 M3500b divergence (4.1e7 → 2.6e8).',
+        'Free-space moving-object filter drops points encroaching on previously cleared sightlines (/moving_points), reducing co-moving pedestrian ATE on 193 m figure-8 runs from 23.0 / 22.9 cm to 2.6 / 2.6 cm.',
+        '3-way benchmark across 6 office-floor scenarios × 2 odometry profiles × 3 seeds (36 runs/config) vs tuned slam_toolbox: achieves 2.8 / 2.9 cm mean map error (99.5% <10 cm) vs slam_toolbox 4.3 / 4.5 cm (97.7%), and matches/beats online live ATE with a 21-scan local map (4.8 / 5.3 cm vs 4.9 / 7.9 cm).'
+      ],
+      table: {
+        title: 'Benchmarks (frontend-fixes v2 & vs tuned slam_toolbox)',
+        cols: ['Scenario / benchmark', 'Baseline / comparison', 'Pose Graph SLAM v2'],
+        rows: [
+          ['Gazebo pgs_world (3 routes, bad odom)', '26–66 cm odom / 20–61 cm v1', '0.2–0.3 cm ATE (14+ LCs)'],
+          ['24 × 16 m office loop (180 m, LD06-like)', '7.8 m bad-odom ATE', '2.4 cm final / 8.8 cm live (8 ms, 1,100 nodes)'],
+          ['Co-moving pedestrians (193 m figure-8)', '23.0 / 22.9 cm (filter off)', '2.6 / 2.6 cm ATE (1.3–1.7 cm aligned)'],
+          ['vs tuned slam_toolbox (6 scenarios × 2 × 3)', '4.3 / 4.5 cm map (97.7% <10 cm)', '2.8 / 2.9 cm map (99.5%); 4.8 / 5.3 cm live (21-scan)']
+        ]
+      }
     },
     ekf: {
       kicker: 'EKF SLAM · ROS 2 Humble / Python',
@@ -1566,7 +1587,8 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     $('#case-body').innerHTML = `
       <div class="drawer-sec"><h4>System architecture</h4><div class="arch-flow">${d.arch.map((n, i) => (i ? '<span class="arch-arr">→</span>' : '') + `<span class="arch-node">${n}</span>`).join('')}</div></div>
       <div class="drawer-sec"><h4>Design rationale</h4><p>${d.why}</p></div>
-      <div class="drawer-sec"><h4>Engineering highlights</h4><ul>${d.points.map(p => `<li>${p}</li>`).join('')}</ul></div>`;
+      <div class="drawer-sec"><h4>Engineering highlights</h4><ul>${d.points.map(p => `<li>${p}</li>`).join('')}</ul></div>
+      ${d.table ? `<div class="drawer-sec"><h4>${d.table.title}</h4><div class="table-wrap"><table class="bench-table"><thead><tr>${d.table.cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${d.table.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="hi">${r[2]}</td></tr>`).join('')}</tbody></table></div></div>` : ''}`;
     $('#case-tags').innerHTML = d.tags.map(t => `<span class="tag">${t}</span>`).join('');
     $('#case-link').href = d.repo;
     $('#case-link').textContent = d.linkLabel;
