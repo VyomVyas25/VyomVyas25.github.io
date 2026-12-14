@@ -108,6 +108,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 }
 @media (max-width:500px){.nav-right .otw{display:none}}
 
+/* ambient atmosphere */
+.hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:95%;z-index:-2;pointer-events:none;
+  background:radial-gradient(640px circle at 76% 42%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 62%),
+             radial-gradient(520px circle at 18% 68%,color-mix(in srgb,var(--accent2) 8%,transparent),transparent 60%);
+  animation:aurora 14s ease-in-out infinite alternate}
+@keyframes aurora{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-24px,16px,0) scale(1.06)}}
+
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 42px;overflow:hidden}
 #sim{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
@@ -126,38 +133,42 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 @keyframes heroRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent);display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:18px}
+.eyebrow .eyebrow-loc{display:inline-flex;align-items:center;gap:9px;min-width:0}
 .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);flex-shrink:0}
 .eyebrow .mob-avail{display:none;color:var(--ok);padding:2px 8px;border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);border-radius:999px;font-size:10.5px;letter-spacing:.9px}
 @media (max-width:500px){.eyebrow .mob-avail{display:inline-flex;align-items:center;gap:5px}.eyebrow .mob-avail::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ok)}}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,6vw,72px);line-height:1.03;letter-spacing:-2px}
-h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .grad{background:linear-gradient(100deg,var(--accent) 0%,#67e8f9 35%,var(--accent2) 70%,var(--accent) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradFlow 7s ease-in-out infinite}
+@keyframes gradFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .lede{margin-top:20px;font-size:clamp(15.5px,1.55vw,18px);color:var(--muted);max-width:550px}
 .lede strong{color:var(--text);font-weight:600}
 
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid var(--line2);transition:transform .2s,background .2s,border-color .2s,box-shadow .2s,color .2s;cursor:pointer}
 .btn-primary{background:var(--accent);color:#04121a;border-color:transparent;box-shadow:0 8px 30px -10px var(--accent)}
-.btn-primary:hover{box-shadow:0 12px 40px -8px var(--accent);transform:translateY(-1px)}
-.btn-ghost{background:color-mix(in srgb,var(--panel) 70%,transparent)}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.btn-primary:hover{box-shadow:0 12px 42px -6px var(--accent);transform:translateY(-2px)}
+.btn-ghost{background:color-mix(in srgb,var(--panel) 72%,transparent)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
 @media (max-width:520px){
   .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .cta .btn-primary{grid-column:1 / -1}
 }
 
 /* interactive hero HUD */
-.hud-box{margin-top:28px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 14px;display:grid;gap:10px;max-width:560px}
-.hud-telemetry{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.hud-box{margin-top:28px;border:1px solid color-mix(in srgb,var(--accent) 20%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--panel) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px 14px;display:grid;gap:10px;max-width:575px;box-shadow:0 16px 40px -22px rgba(0,0,0,.65),inset 0 1px 0 color-mix(in srgb,var(--accent) 14%,transparent)}
+.hud-telemetry{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-family:var(--mono);font-size:12px;color:var(--dim)}
 .hud-telemetry b{color:var(--text);font-weight:500}
+#cte-spark{width:84px;height:20px;border-radius:5px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 65%,transparent);flex-shrink:0}
 .hud-telemetry .status{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
 .hud-telemetry .status.ok{color:var(--ok)}
-.hud-telemetry .status.aeb{color:var(--danger);font-weight:600}
+.hud-telemetry .status.aeb{color:var(--danger);font-weight:600;animation:pulse .6s ease-in-out infinite}
 .hud-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:9px;border-top:1px dashed var(--line2)}
 .hud-lbl{font-family:var(--mono);font-size:11px;color:var(--dim);margin-right:2px}
 .sim-pill{font-family:var(--mono);font-size:11.5px;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.18s}
 .sim-pill:hover{color:var(--text);border-color:var(--line2)}
-.sim-pill.on{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.sim-pill.on{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:0 0 14px -6px var(--accent)}
 .sim-pill.aeb-btn{margin-left:auto;border-color:color-mix(in srgb,var(--accent2) 45%,transparent);color:var(--accent2)}
+.sim-pill.aeb-btn:hover{background:color-mix(in srgb,var(--accent2) 10%,transparent)}
 .sim-pill.aeb-btn.active{background:color-mix(in srgb,var(--danger) 16%,transparent);border-color:var(--danger);color:var(--danger)}
 @media (max-width:520px){
   .hud-telemetry .status{margin-left:0}
@@ -171,7 +182,10 @@ h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.stat{background:var(--panel);padding:24px 20px}
+.stat{background:var(--panel);padding:24px 20px;position:relative;transition:background .25s}
+.stat::after{content:"";position:absolute;top:0;left:20%;right:20%;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity .3s,left .3s,right .3s}
+.stat:hover{background:var(--panel2)}
+.stat:hover::after{opacity:1;left:8%;right:8%}
 .stat .n{font-family:var(--display);font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-1px;white-space:nowrap}
 .stat .n small{font-size:.5em;color:var(--muted);font-weight:500;margin-left:3px}
 .stat .n .arrow{font-size:.65em;color:var(--accent);margin:0 5px;vertical-align:1px}
@@ -213,18 +227,22 @@ h2{font-family:var(--display);font-size:clamp(30px,4vw,44px);line-height:1.1;let
 .pipe-hint{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
 .pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;list-style:none}
 .pnode{position:relative}
-.pnode-btn{width:100%;height:100%;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 14px;cursor:pointer;transition:border-color .22s,box-shadow .22s,transform .22s}
-.pnode-btn:hover{border-color:var(--line2);transform:translateY(-2px)}
-.pnode.active .pnode-btn{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent),0 12px 30px -14px var(--accent);background:var(--panel2)}
-.pnode-btn svg{width:24px;height:24px;color:var(--accent);margin-bottom:10px}
+.pnode-btn{width:100%;height:100%;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 14px;cursor:pointer;transition:border-color .22s,box-shadow .22s,transform .22s,background .22s}
+.pnode-btn:hover{border-color:var(--line2);transform:translateY(-3px)}
+.pnode.active .pnode-btn{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent),0 14px 32px -12px var(--accent);background:var(--panel2);transform:translateY(-2px)}
+.pnode-btn svg{width:24px;height:24px;color:var(--accent);margin-bottom:10px;transition:transform .25s}
+.pnode.active .pnode-btn svg{transform:scale(1.1);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--accent) 45%,transparent))}
 .pnode-btn b{display:block;font-family:var(--display);font-weight:600;font-size:15.5px}
 .pnode-btn span{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:3px;line-height:1.45}
 .pnode:not(:last-child)::after{content:"";position:absolute;top:50%;right:-15px;width:16px;height:2px;background:var(--line2);pointer-events:none}
-.pnode.active:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 3px);right:-12px;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);z-index:1;pointer-events:none}
+.pnode.active:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 3px);right:-14px;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);z-index:1;pointer-events:none;animation:pulseTravel 1.3s ease-in-out infinite}
+@keyframes pulseTravel{0%{transform:translateX(-2px);opacity:.4}50%{transform:translateX(8px);opacity:1}100%{transform:translateX(-2px);opacity:.4}}
 @media (max-width:860px){.pipe{grid-template-columns:repeat(3,1fr)}.pnode:nth-child(3n)::after,.pnode:nth-child(3n)::before{display:none}}
 @media (max-width:480px){.pipe{grid-template-columns:repeat(2,1fr);gap:12px}.pnode:nth-child(3n)::after,.pnode:nth-child(3n)::before{display:block}.pnode:nth-child(2n)::after,.pnode:nth-child(2n)::before{display:none}}
 
-.pipe-detail{margin-top:16px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;background:var(--panel);padding:18px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px}
+.pipe-detail{margin-top:16px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;background:var(--panel);padding:18px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;transition:border-color .25s}
+.pipe-detail.swap{animation:fadeSlide .32s cubic-bezier(.2,.7,.2,1)}
+@keyframes fadeSlide{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
 .pipe-detail-main{flex:1 1 420px}
 .pipe-detail-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .pipe-detail-stage{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent)}
@@ -241,6 +259,8 @@ h2{font-family:var(--display);font-size:clamp(30px,4vw,44px);line-height:1.1;let
 .job:last-child{padding-bottom:0}
 .job::before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 5px var(--bg);transition:background .4s,box-shadow .4s;z-index:1}
 .job.lit::before{background:var(--accent);box-shadow:0 0 0 5px var(--bg),0 0 18px var(--accent)}
+.job.lit::after{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--accent);pointer-events:none;animation:sonar 2.6s cubic-bezier(.15,.7,.2,1) infinite}
+@keyframes sonar{0%{transform:scale(1);opacity:.75}75%,100%{transform:scale(2.35);opacity:0}}
 .job-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;align-items:baseline}
 .job h3{font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-.3px}
 .job .org{color:var(--accent)}
@@ -260,11 +280,12 @@ h2{font-family:var(--display);font-size:clamp(30px,4vw,44px);line-height:1.1;let
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 @media (max-width:860px){.grid{grid-template-columns:1fr}}
 
-.card{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:24px;display:flex;flex-direction:column;transition:border-color .25s,box-shadow .25s;overflow:hidden}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:24px;display:flex;flex-direction:column;transition:border-color .28s,box-shadow .28s,transform .28s;overflow:hidden}
 .card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
-  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),var(--glow),transparent 45%)}
-.card:hover{border-color:var(--line2)}
-.card:hover::before{opacity:1}
+  background:radial-gradient(440px circle at var(--mx,50%) var(--my,0%),var(--glow),transparent 45%)}
+.card::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:var(--line2);transform:translateY(-3px);box-shadow:0 20px 44px -26px rgba(0,0,0,.75)}
+.card:hover::before,.card:hover::after{opacity:1}
 .card.hide{display:none}
 .card.feature{grid-column:span 2}
 .grid.filtered{align-items:start}
@@ -309,7 +330,7 @@ h2{font-family:var(--display);font-size:clamp(30px,4vw,44px);line-height:1.1;let
 .brow-lbl.best{color:var(--accent);font-weight:600}
 .btrack{height:9px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
 .bfill{height:100%;border-radius:999px;transition:width .35s cubic-bezier(.2,.7,.2,1)}
-.bfill.lqr{background:var(--accent)}
+.bfill.lqr{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 85%,#fff),var(--accent));box-shadow:0 0 12px -2px var(--accent)}
 .bfill.stanley{background:#38bdf8}
 .bfill.pp{background:var(--accent2)}
 .bfill.pid{background:var(--danger)}
@@ -335,8 +356,8 @@ h2{font-family:var(--display);font-size:clamp(30px,4vw,44px);line-height:1.1;let
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media (max-width:860px){.skills{grid-template-columns:1fr}}
-.skill{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--panel);transition:border-color .2s}
-.skill:hover{border-color:var(--line2)}
+.skill{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--panel);transition:border-color .24s,transform .24s,box-shadow .24s}
+.skill:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line2));transform:translateY(-2px);box-shadow:0 14px 30px -22px var(--accent)}
 .skill h4{font-family:var(--display);font-size:16.5px;font-weight:600;display:flex;align-items:center;gap:10px}
 .skill h4 i{width:8px;height:8px;border-radius:2px;background:var(--accent);transform:rotate(45deg);flex-shrink:0}
 
@@ -344,7 +365,8 @@ h2{font-family:var(--display);font-size:clamp(30px,4vw,44px);line-height:1.1;let
 .awards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 @media (max-width:860px){.awards{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:480px){.awards{grid-template-columns:1fr}}
-.award{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--panel);display:flex;flex-direction:column}
+.award{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--panel);display:flex;flex-direction:column;transition:border-color .24s,transform .24s}
+.award:hover{border-color:var(--line2);transform:translateY(-2px)}
 .award .rank{font-family:var(--display);font-size:40px;font-weight:700;letter-spacing:-1.5px;line-height:1}
 .award .rank.gold{background:linear-gradient(100deg,var(--accent2) 20%,#fde68a 40%,#fff7d6 50%,#fde68a 60%,var(--accent2) 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4.5s ease-in-out infinite}
 @keyframes shine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
@@ -386,19 +408,25 @@ footer .mono{font-family:var(--mono);font-size:12px}
 footer .top-link{font-family:var(--mono);font-size:12px;color:var(--muted)}
 footer .top-link:hover{color:var(--accent)}
 
-/* headings & reveal */
+/* headings, cascade reveals & modal entrance */
 .js .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
 .js .split .w>span{display:inline-block;transform:translateY(110%);animation:failsafe 0s 3.5s forwards}
 .js .in .split .w>span{transform:none;transition:transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d) * 55ms);animation:none}
 .js .reveal{opacity:0;transform:translateY(22px);animation:failsafe 0s 3.5s forwards}
-.js .reveal.in{opacity:1;transform:none;transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);animation:none}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .72s ease,transform .72s cubic-bezier(.2,.7,.2,1);animation:none}
+.grid .card.reveal:nth-child(2n){transition-delay:70ms}
+.skills .skill.reveal:nth-child(3n+2),.awards .award.reveal:nth-child(2){transition-delay:70ms}
+.skills .skill.reveal:nth-child(3n),.awards .award.reveal:nth-child(3){transition-delay:140ms}
+.awards .award.reveal:nth-child(4){transition-delay:210ms}
 @keyframes failsafe{to{opacity:1;transform:none}}
 .js.io .reveal:not(.in),.js.io .split .w>span{animation:none}
 
 /* modals: case study drawer & media lightbox */
 .modal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(4,7,12,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
-.modal-backdrop.open{display:flex}
-.drawer{width:min(760px,100%);max-height:90svh;overflow-y:auto;background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.modal-backdrop.open{display:flex;animation:bdFade .2s ease}
+@keyframes bdFade{from{opacity:0}to{opacity:1}}
+.drawer{width:min(760px,100%);max-height:90svh;overflow-y:auto;background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,.55);animation:popIn .26s cubic-bezier(.2,.7,.2,1)}
+@keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 .drawer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
 .drawer-kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--accent2)}
 .drawer-head h3{font-family:var(--display);font-size:clamp(22px,3vw,28px);font-weight:700;margin-top:6px}
@@ -415,7 +443,7 @@ footer .top-link:hover{color:var(--accent)}
 .arch-arr{color:var(--accent)}
 .drawer-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
 
-.lightbox-box{width:min(1040px,100%);max-height:92svh;background:var(--panel);border:1px solid var(--line2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.lightbox-box{width:min(1040px,100%);max-height:92svh;background:var(--panel);border:1px solid var(--line2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;animation:popIn .24s cubic-bezier(.2,.7,.2,1)}
 .lightbox-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted)}
 .lightbox-stage{padding:16px;display:grid;place-items:center;overflow:auto;background:var(--bg2)}
 .lightbox-stage img,.lightbox-stage video{max-width:100%;max-height:74svh;border-radius:10px;object-fit:contain}
@@ -423,7 +451,7 @@ footer .top-link:hover{color:var(--accent)}
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  .h-anim,.js .reveal{opacity:1;transform:none;animation:none}
+  .h-anim,.js .reveal,.hero::before,h1 .grad,.job.lit::after,.pnode.active:not(:last-child)::before,.hud-telemetry .status.aeb{opacity:1;transform:none;animation:none}
   .scroll-cue i,.otw::before,.marquee .track,.orbit .sat,.orbit .sat2,.award .rank.gold{animation:none}
 }
 </style>
@@ -466,7 +494,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
   <canvas id="sim" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-inner">
-      <div class="eyebrow h-anim"><span class="dot"></span><span>ADAS Developer · Robotics · Bangalore</span><span class="mob-avail">Open to work</span></div>
+      <div class="eyebrow h-anim"><span class="eyebrow-loc"><span class="dot"></span><span>ADAS Developer · Robotics · Bangalore</span></span><span class="mob-avail">Open to work</span></div>
       <h1 class="h-anim">I build machines that <span class="grad">perceive, plan &amp; drive.</span></h1>
       <p class="lede h-anim">ADAS Developer at <strong>PEM Technologies</strong>, working on <strong>prediction, planning and control</strong> for an autonomous driving stack and the <strong>scenario-based validation</strong> around it. NIT Surat EE graduate who builds SLAM, estimators and controllers <strong>from scratch</strong>, because I like knowing why things work.</p>
       <div class="cta h-anim">
@@ -480,6 +508,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
         <div class="hud-telemetry">
           <span>v <b id="hv">0</b> km/h</span>
           <span>cte <b id="hc">0.00</b> m</span>
+          <canvas id="cte-spark" width="84" height="20" aria-hidden="true"></canvas>
           <span>δ <b id="hs">0.0</b>°</span>
           <span class="status ok" id="hstat">● tracking</span>
         </div>
@@ -1051,7 +1080,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
       href: '#experience', linkText: 'See V&V experience →'
     }
   };
-  const pipeNodes = $$('#pipe-list .pnode');
+  const pipeNodes = $$('#pipe-list .pnode'), pipeDetail = $('#pipe-detail');
   const pdStage = $('#pd-stage'), pdText = $('#pd-text'), pdTags = $('#pd-tags'), pdLink = $('#pd-link');
   let pipeLocked = false, pipeIdx = 0;
   const setStage = (key, lock) => {
@@ -1067,6 +1096,9 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     pdText.textContent = s.text;
     pdTags.innerHTML = s.tags.map(t => `<span class="tag">${t}</span>`).join('');
     pdLink.href = s.href; pdLink.textContent = s.linkText;
+    pipeDetail.classList.remove('swap');
+    void pipeDetail.offsetWidth;
+    pipeDetail.classList.add('swap');
   };
   pipeNodes.forEach(n => $('.pnode-btn', n).addEventListener('click', () => setStage(n.dataset.stage, true)));
   if (!reduce) {
@@ -1390,10 +1422,11 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     }).observe(svg);
   })();
 
-  /* ===== Interactive Hero Simulation: multi-controller physics + ambient traffic + animated AEB cut-in ===== */
+  /* ===== Interactive Hero AD Perception & Planning Visualizer ===== */
   const cv = $('#sim'), ctx = cv.getContext('2d');
-  let W, H, path = [], obstacles = [], car = null, trail = [], npc = null, cutIn = null, running = false, last = 0;
-  let activeCtrl = 'lqr', aebActive = false, prevE = 0, pidInt = 0, brakingLight = false;
+  const spCv = $('#cte-spark'), spCtx = spCv ? spCv.getContext('2d') : null;
+  let W, H, path = [], obstacles = [], car = null, trail = [], pcl = [], cteHist = [], npc = null, cutIn = null, running = false, last = 0;
+  let activeCtrl = 'lqr', aebActive = false, prevE = 0, pidInt = 0, brakingLight = false, lastPclT = 0;
   const css = n => getComputedStyle(root).getPropertyValue(n).trim();
 
   function trackTangent(i) {
@@ -1404,6 +1437,9 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
   function build() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (spCv && spCtx) {
+      spCv.width = 84 * dpr; spCv.height = 20 * dpr; spCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
     const mobile = W < 860;
     const textRight = mobile ? 0 : Math.min(W * .58, $('.hero-inner').getBoundingClientRect().right + 32);
     const cx = mobile ? W * .5 : (textRight + W) / 2, cy = mobile ? H * .25 : H * .52;
@@ -1417,13 +1453,13 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     for (let i = 0; i < 24; i++) {
       const k = Math.floor(rnd() * path.length), p = path[k], q = path[(k + 3) % path.length];
-      const nx = -(q[1] - p[1]), ny = q[0] - p[0], nl = Math.hypot(nx, ny) || 1, side = rnd() < .5 ? -1 : 1, off = 38 + rnd() * 56;
-      obstacles.push([p[0] + side * nx / nl * off, p[1] + side * ny / nl * off, 5 + rnd() * 8]);
+      const nx = -(q[1] - p[1]), ny = q[0] - p[0], nl = Math.hypot(nx, ny) || 1, side = rnd() < .5 ? -1 : 1, off = 42 + rnd() * 56;
+      obstacles.push([p[0] + side * nx / nl * off, p[1] + side * ny / nl * off, 6 + rnd() * 8]);
     }
     const a = path[0], b = path[1];
-    car = { x: a[0], y: a[1], th: Math.atan2(b[1] - a[1], b[0] - a[0]), v: 68, idx: 0, cte: 0, delta: 0, yawNoise: 0 };
-    npc = { idx: 260, latOffset: 15, speedIdx: 54 }; // ambient lead/adjacent vehicle
-    trail = []; cutIn = null; aebActive = false; prevE = 0; pidInt = 0; brakingLight = false;
+    car = { x: a[0], y: a[1], th: Math.atan2(b[1] - a[1], b[0] - a[0]), v: 68, idx: 0, cte: 0, delta: 0, curv: 0 };
+    npc = { idx: 260, latOffset: 15, speedIdx: 54 };
+    trail = []; pcl = []; cteHist = new Array(36).fill(.02); cutIn = null; aebActive = false; prevE = 0; pidInt = 0; brakingLight = false;
   }
 
   function nearest(x, y, hint) {
@@ -1456,17 +1492,15 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     car.idx = nr.idx;
     const signedE = nr.signedE, absE = Math.abs(signedE);
     const curv = curvatureAhead(14);
+    car.curv = curv;
     let targetV = Math.max(58, Math.min(158, 158 - 590 * curv));
 
-    // Advance ambient traffic vehicle smoothly on adjacent lane offset
     npc.idx = (npc.idx + npc.speedIdx * dt) % path.length;
 
-    // Advance cut-in vehicle if active
     aebActive = false;
     let cutPose = null;
     if (cutIn) {
       cutIn.age += dt;
-      // Smoothly merge from +17px outer lane into centerline (0px) and hold briefly, then pull away
       if (cutIn.age < 1.3) {
         cutIn.lat = 17 * (1 - cutIn.age / 1.3);
         cutIn.idx = (cutIn.idx + 22 * dt) % path.length;
@@ -1502,7 +1536,6 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     const pathTh = Math.atan2(q[1] - p[1], q[0] - p[0]);
     const headErr = Math.atan2(Math.sin(pathTh - car.th), Math.cos(pathTh - car.th));
 
-    // Per-controller steering laws with authentic visual differences
     let delta = 0, goal = path[(car.idx + 12) % path.length], refPt = path[car.idx];
     if (activeCtrl === 'pp') {
       const Ld = 30 + car.v * .26;
@@ -1521,7 +1554,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
       const ff = Math.atan2(L * curv * (signedE >= 0 ? -1 : 1) * .4, 1);
       delta = 1.25 * headErr - 0.028 * signedE + ff * .24;
       goal = path[(car.idx + 10) % path.length];
-    } else { // pid — reactive cross-track gain creates visible cornering overshoot/oscillation
+    } else {
       pidInt = Math.max(-24, Math.min(24, pidInt + signedE * dt));
       const dE = (signedE - prevE) / Math.max(dt, .005);
       prevE = signedE;
@@ -1540,118 +1573,250 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
 
     const errScale = activeCtrl === 'lqr' ? .007 : activeCtrl === 'stanley' ? .011 : activeCtrl === 'pp' ? .018 : .034;
     car.cte = Math.min(2.4, absE * errScale + (activeCtrl === 'pid' ? Math.abs(Math.sin(performance.now() * .006)) * .11 : 0));
-    trail.push([car.x, car.y]); if (trail.length > 140) trail.shift();
+    trail.push([car.x, car.y]); if (trail.length > 130) trail.shift();
+    for (let i = pcl.length - 1; i >= 0; i--) {
+      pcl[i].life -= dt * .85;
+      if (pcl[i].life <= 0) pcl.splice(i, 1);
+    }
     return { goal, cutPose };
   }
 
-  function drawVehicle(x, y, th, color, steerRad, brakeOn, glow) {
+  function drawBBox(x, y, th, w, h, color, label) {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(th);
+    const hw = w / 2, hh = h / 2, b = 4.5;
+    ctx.strokeStyle = color; ctx.lineWidth = 1.15;
+    ctx.beginPath();
+    ctx.moveTo(-hw, -hh + b); ctx.lineTo(-hw, -hh); ctx.lineTo(-hw + b, -hh);
+    ctx.moveTo(hw - b, -hh); ctx.lineTo(hw, -hh); ctx.lineTo(hw, -hh + b);
+    ctx.moveTo(-hw, hh - b); ctx.lineTo(-hw, hh); ctx.lineTo(-hw + b, hh);
+    ctx.moveTo(hw - b, hh); ctx.lineTo(hw, hh); ctx.lineTo(hw, hh - b);
+    ctx.stroke();
+    if (label) {
+      ctx.rotate(-th);
+      ctx.font = '500 8.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = color;
+      ctx.fillText(label, -14, -hh - 6);
+    }
+    ctx.restore();
+  }
+
+  function drawVehicle(x, y, th, color, steerRad, brakeOn, isEgo, fovColor) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(th);
+
+    if (isEgo) {
+      // Forward camera + radar FOV frustum
+      const fovGrad = ctx.createLinearGradient(8, 0, 96, 0);
+      fovGrad.addColorStop(0, fovColor);
+      fovGrad.addColorStop(1, 'transparent');
+      ctx.save();
+      ctx.globalAlpha = .24;
+      ctx.fillStyle = fovGrad;
+      ctx.beginPath();
+      ctx.moveTo(8, -4);
+      ctx.lineTo(96, -26);
+      ctx.lineTo(96, 26);
+      ctx.lineTo(8, 4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
     // Front steered wheels
     ctx.fillStyle = color;
-    for (const wy of [-6.5, 6.5]) {
+    for (const wy of [-6.8, 6.8]) {
       ctx.save();
       ctx.translate(6, wy);
       ctx.rotate(steerRad * .65);
       ctx.fillRect(-2.6, -1.2, 5.2, 2.4);
       ctx.restore();
     }
-    if (glow) { ctx.shadowColor = color; ctx.shadowBlur = 16; }
+    if (isEgo) { ctx.shadowColor = color; ctx.shadowBlur = 18; }
     ctx.fillStyle = color;
-    ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-11, -6, 22, 12, 3); else ctx.rect(-11, -6, 22, 12); ctx.fill();
+    ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-11.5, -6, 23, 12, 3.5); else ctx.rect(-11.5, -6, 23, 12); ctx.fill();
     ctx.shadowBlur = 0;
-    // Windshield
-    ctx.fillStyle = css('--bg'); ctx.fillRect(3, -4, 5, 8);
-    // Taillights / AEB brake lamps
+
+    // Cabin glass + subtle roof line
+    ctx.fillStyle = css('--bg'); ctx.fillRect(2.5, -4, 5.2, 8);
+    if (isEgo) {
+      ctx.fillStyle = '#fff';
+      ctx.globalAlpha = .75;
+      ctx.fillRect(10.2, -4.5, 1.5, 2.2);
+      ctx.fillRect(10.2, 2.3, 1.5, 2.2);
+      ctx.globalAlpha = 1;
+    }
+
+    // Brake lamps
     if (brakeOn) {
       ctx.fillStyle = '#fb7185';
-      ctx.shadowColor = '#fb7185'; ctx.shadowBlur = 10;
-      ctx.fillRect(-11.5, -5, 2.4, 3.2);
-      ctx.fillRect(-11.5, 1.8, 2.4, 3.2);
+      ctx.shadowColor = '#fb7185'; ctx.shadowBlur = 12;
+      ctx.fillRect(-12, -5, 2.5, 3.2);
+      ctx.fillRect(-12, 1.8, 2.5, 3.2);
     }
     ctx.restore();
   }
 
+  function drawSparkline() {
+    if (!spCtx) return;
+    const acc = css('--accent'), acc2 = css('--accent2'), danger = css('--danger'), line = css('--line2');
+    spCtx.clearRect(0, 0, 84, 20);
+    // Subtle centerline reference
+    spCtx.strokeStyle = line; spCtx.lineWidth = .7;
+    spCtx.beginPath(); spCtx.moveTo(0, 17); spCtx.lineTo(84, 17); spCtx.stroke();
+    // Rolling CTE waveform
+    const strokeCol = aebActive ? danger : activeCtrl === 'pid' ? acc2 : acc;
+    spCtx.strokeStyle = strokeCol; spCtx.lineWidth = 1.4;
+    spCtx.beginPath();
+    cteHist.forEach((v, i) => {
+      const x = (i / (cteHist.length - 1)) * 84;
+      const y = 17 - Math.min(1, v / .55) * 14;
+      i ? spCtx.lineTo(x, y) : spCtx.moveTo(x, y);
+    });
+    spCtx.stroke();
+  }
+
   function draw(state, t) {
     const { goal, cutPose } = state;
-    const acc = css('--accent'), acc2 = css('--accent2'), line = css('--line2'), txt = css('--muted'), danger = css('--danger');
+    const acc = css('--accent'), acc2 = css('--accent2'), line = css('--line2'), bg2 = css('--bg2'), txt = css('--muted'), danger = css('--danger');
     ctx.clearRect(0, 0, W, H);
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
 
-    // Road & dashed centerline
+    // Track: luminous outer shoulder rail + dark asphalt + lane center dashes
     ctx.beginPath(); path.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath();
-    ctx.globalAlpha = .52; ctx.strokeStyle = line; ctx.lineWidth = 48; ctx.stroke();
-    ctx.globalAlpha = .75; ctx.setLineDash([10, 14]); ctx.lineDashOffset = -t * .04; ctx.lineWidth = 1.4; ctx.strokeStyle = txt; ctx.stroke(); ctx.setLineDash([]);
+    ctx.globalAlpha = .2; ctx.strokeStyle = acc; ctx.lineWidth = 54; ctx.stroke();
+    ctx.globalAlpha = .92; ctx.strokeStyle = bg2; ctx.lineWidth = 49; ctx.stroke();
+    ctx.globalAlpha = .45; ctx.strokeStyle = line; ctx.lineWidth = 46; ctx.stroke();
+    ctx.globalAlpha = .72; ctx.setLineDash([10, 14]); ctx.lineDashOffset = -t * .045; ctx.lineWidth = 1.3; ctx.strokeStyle = txt; ctx.stroke(); ctx.setLineDash([]);
 
-    // Road-side static obstacles
-    ctx.globalAlpha = .62; ctx.strokeStyle = txt; ctx.lineWidth = 1.2;
-    obstacles.forEach(o => { ctx.beginPath(); ctx.arc(o[0], o[1], o[2], 0, 7); ctx.stroke(); });
+    // Dynamic ego perception glow aura
+    const aura = ctx.createRadialGradient(car.x, car.y, 10, car.x, car.y, 195);
+    aura.addColorStop(0, aebActive ? 'rgba(251,113,133,0.14)' : 'rgba(34,211,238,0.11)');
+    aura.addColorStop(1, 'transparent');
+    ctx.globalAlpha = 1; ctx.fillStyle = aura;
+    ctx.beginPath(); ctx.arc(car.x, car.y, 195, 0, 7); ctx.fill();
 
-    // Ambient NPC traffic + subtle predicted arc
+    // Obstacles + perception corner brackets when within LiDAR range
+    obstacles.forEach(o => {
+      const d = Math.hypot(o[0] - car.x, o[1] - car.y);
+      ctx.globalAlpha = d < 185 ? .72 : .42;
+      ctx.strokeStyle = d < 185 ? acc : txt;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(o[0], o[1], o[2], 0, 7); ctx.stroke();
+      if (d < 170) {
+        ctx.globalAlpha = Math.max(.15, (1 - d / 170) * .7);
+        drawBBox(o[0], o[1], 0, o[2] * 2 + 8, o[2] * 2 + 8, acc);
+      }
+    });
+
+    // Ambient NPC traffic + perception box + prediction path
     const npcPose = pointWithLateral(npc.idx, npc.latOffset);
-    ctx.globalAlpha = .35; ctx.setLineDash([3, 4]); ctx.strokeStyle = txt; ctx.lineWidth = 1.2;
+    ctx.globalAlpha = .38; ctx.setLineDash([3, 4]); ctx.strokeStyle = txt; ctx.lineWidth = 1.2;
     ctx.beginPath();
-    for (let s = 0; s <= 18; s += 3) {
+    for (let s = 0; s <= 20; s += 4) {
       const fp = pointWithLateral(npc.idx + s, npc.latOffset);
       s ? ctx.lineTo(fp.x, fp.y) : ctx.moveTo(fp.x, fp.y);
     }
     ctx.stroke(); ctx.setLineDash([]);
-    ctx.globalAlpha = .65;
-    drawVehicle(npcPose.x, npcPose.y, npcPose.th, txt, 0, false, false);
+    ctx.globalAlpha = .72;
+    drawVehicle(npcPose.x, npcPose.y, npcPose.th, txt, 0, false, false, acc);
+    if (Math.hypot(npcPose.x - car.x, npcPose.y - car.y) < 230) {
+      ctx.globalAlpha = .65;
+      drawBBox(npcPose.x, npcPose.y, npcPose.th, 28, 17, txt, 'NPC');
+    }
 
-    // LiDAR 360° scan against obstacles + NPC + cut-in vehicle
+    // 360° LiDAR sweep wedge + persistent decaying point cloud
     const dynObs = [...obstacles, [npcPose.x, npcPose.y, 10]];
     if (cutPose) dynObs.push([cutPose.x, cutPose.y, 11]);
-    const R = 190, sweep = (t * .003) % (Math.PI * 2);
-    for (let a = 0; a < Math.PI * 2; a += Math.PI / 42) {
+    const R = 190, sweep = (t * .0034) % (Math.PI * 2);
+
+    // Soft rotating radar/LiDAR sector wedge
+    ctx.save();
+    ctx.translate(car.x, car.y);
+    ctx.rotate(car.th + sweep);
+    const wedge = ctx.createRadialGradient(0, 0, 6, 0, 0, R);
+    wedge.addColorStop(0, aebActive ? 'rgba(251,113,133,0.16)' : 'rgba(34,211,238,0.14)');
+    wedge.addColorStop(1, 'transparent');
+    ctx.globalAlpha = 1; ctx.fillStyle = wedge;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, R, -.45, .06); ctx.closePath(); ctx.fill();
+    ctx.restore();
+
+    const emitPcl = t - lastPclT > 45;
+    if (emitPcl) lastPclT = t;
+
+    for (let a = 0; a < Math.PI * 2; a += Math.PI / 44) {
       const ang = car.th + a, dx = Math.cos(ang), dy = Math.sin(ang);
       let hit = R, hitCut = false;
       dynObs.forEach((o, idx) => {
         const fx = car.x - o[0], fy = car.y - o[1], b = fx * dx + fy * dy, c = fx * fx + fy * fy - o[2] * o[2], disc = b * b - c;
         if (disc > 0) { const s = -b - Math.sqrt(disc); if (s > 0 && s < hit) { hit = s; hitCut = Boolean(cutPose && idx === dynObs.length - 1); } }
       });
-      const diff = Math.abs(((a - sweep + Math.PI * 3) % (Math.PI * 2)) - Math.PI), fresh = Math.max(0, 1 - diff / 1.2);
-      ctx.globalAlpha = .045 + .25 * fresh; ctx.strokeStyle = hitCut ? danger : acc; ctx.lineWidth = 1;
+      const diff = Math.abs(((a - sweep + Math.PI * 3) % (Math.PI * 2)) - Math.PI), fresh = Math.max(0, 1 - diff / 1.15);
+      ctx.globalAlpha = .03 + .22 * fresh; ctx.strokeStyle = hitCut ? danger : acc; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(car.x, car.y); ctx.lineTo(car.x + dx * hit, car.y + dy * hit); ctx.stroke();
-      if (hit < R) { ctx.globalAlpha = .45 + .55 * fresh; ctx.fillStyle = hitCut ? danger : acc; ctx.beginPath(); ctx.arc(car.x + dx * hit, car.y + dy * hit, hitCut ? 2.8 : 2, 0, 7); ctx.fill(); }
+      if (hit < R && emitPcl && fresh > .45) {
+        pcl.push({ x: car.x + dx * hit, y: car.y + dy * hit, life: 1, danger: hitCut });
+        if (pcl.length > 150) pcl.shift();
+      }
     }
 
-    // LQR / Stanley / Pure Pursuit planning visualization
+    // Draw decaying LiDAR point-cloud echoes
+    pcl.forEach(pt => {
+      ctx.globalAlpha = Math.max(0, pt.life * .85);
+      ctx.fillStyle = pt.danger ? danger : acc;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.danger ? 2.6 : 1.9, 0, 7); ctx.fill();
+    });
+
+    // Tapered planning corridor / controller path visual
+    const planCol = aebActive ? danger : car.curv > .12 ? acc2 : acc;
     if (activeCtrl === 'lqr') {
-      ctx.globalAlpha = .65; ctx.strokeStyle = acc; ctx.lineWidth = 2.6;
+      ctx.globalAlpha = .17; ctx.strokeStyle = planCol; ctx.lineWidth = 18;
       ctx.beginPath(); ctx.moveTo(car.x, car.y);
-      for (let k = 2; k <= 16; k += 2) { const pt = path[(car.idx + k) % path.length]; ctx.lineTo(pt[0], pt[1]); }
+      for (let k = 2; k <= 18; k += 2) { const pt = path[(car.idx + k) % path.length]; ctx.lineTo(pt[0], pt[1]); }
       ctx.stroke();
+      ctx.globalAlpha = .82; ctx.lineWidth = 2.4; ctx.stroke();
     } else {
-      ctx.globalAlpha = .68; ctx.setLineDash([3, 6]); ctx.beginPath(); ctx.moveTo(car.x, car.y); ctx.lineTo(goal[0], goal[1]); ctx.strokeStyle = acc; ctx.lineWidth = 1.4; ctx.stroke(); ctx.setLineDash([]);
-      ctx.beginPath(); ctx.arc(goal[0], goal[1], 4, 0, 7); ctx.fillStyle = acc; ctx.fill();
+      ctx.globalAlpha = .72; ctx.setLineDash([3, 5]); ctx.beginPath(); ctx.moveTo(car.x, car.y); ctx.lineTo(goal[0], goal[1]); ctx.strokeStyle = planCol; ctx.lineWidth = 1.6; ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(goal[0], goal[1], 4.2, 0, 7); ctx.fillStyle = planCol; ctx.fill();
     }
 
-    // Cut-in NPC vehicle + AEB zone visual
+    // Cut-in vehicle + prediction arc + AEB pulse + bounding box
     if (cutPose) {
-      ctx.globalAlpha = .45; ctx.setLineDash([4, 4]); ctx.strokeStyle = danger; ctx.lineWidth = 1.5;
+      ctx.globalAlpha = .52; ctx.setLineDash([4, 4]); ctx.strokeStyle = danger; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(cutPose.x, cutPose.y);
       for (let s = 3; s <= 15; s += 3) {
-        const fp = pointWithLateral(cutIn.idx + s, cutIn.lat * .4);
+        const fp = pointWithLateral(cutIn.idx + s, cutIn.lat * .35);
         ctx.lineTo(fp.x, fp.y);
       }
       ctx.stroke(); ctx.setLineDash([]);
       if (aebActive) {
-        const pulseR = 16 + (t * .04) % 14;
-        ctx.globalAlpha = Math.max(0, .75 - (pulseR - 16) / 18);
-        ctx.strokeStyle = danger; ctx.lineWidth = 1.6;
+        const pulseR = 16 + (t * .045) % 16;
+        ctx.globalAlpha = Math.max(0, .82 - (pulseR - 16) / 18);
+        ctx.strokeStyle = danger; ctx.lineWidth = 1.8;
         ctx.beginPath(); ctx.arc(cutPose.x, cutPose.y, pulseR, 0, 7); ctx.stroke();
       }
       ctx.globalAlpha = 1;
-      drawVehicle(cutPose.x, cutPose.y, cutPose.th, acc2, 0, aebActive, true);
+      drawVehicle(cutPose.x, cutPose.y, cutPose.th, acc2, 0, aebActive, false, danger);
+      drawBBox(cutPose.x, cutPose.y, cutPose.th, 30, 18, aebActive ? danger : acc2, aebActive ? 'AEB HAZARD' : 'CUT-IN');
     }
 
-    // History trail + Ego vehicle with steered wheels & brake lights
-    ctx.globalAlpha = .88; ctx.beginPath(); trail.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
-    ctx.strokeStyle = acc2; ctx.lineWidth = 2.2; ctx.stroke();
+    // Tapered glowing history trail
+    for (let i = 1; i < trail.length; i++) {
+      const f = i / trail.length;
+      ctx.globalAlpha = f * .78;
+      ctx.strokeStyle = acc2;
+      ctx.lineWidth = .6 + f * 2.5;
+      ctx.beginPath();
+      ctx.moveTo(trail[i - 1][0], trail[i - 1][1]);
+      ctx.lineTo(trail[i][0], trail[i][1]);
+      ctx.stroke();
+    }
+
+    // Ego vehicle
     ctx.globalAlpha = 1;
-    drawVehicle(car.x, car.y, car.th, aebActive ? danger : acc, car.delta * Math.PI / 180, brakingLight, true);
+    drawVehicle(car.x, car.y, car.th, aebActive ? danger : acc, car.delta * Math.PI / 180, brakingLight, true, acc);
   }
 
   const hv = $('#hv'), hc = $('#hc'), hs = $('#hs'), hstat = $('#hstat'); let hudT = 0;
@@ -1661,6 +1826,9 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     hs.textContent = car.delta.toFixed(1);
     hstat.textContent = aebActive ? '▲ AEB braking' : '● tracking';
     hstat.className = 'status ' + (aebActive ? 'aeb' : 'ok');
+    cteHist.push(car.cte);
+    if (cteHist.length > 36) cteHist.shift();
+    drawSparkline();
   };
 
   $$('.sim-pill[data-ctrl]').forEach(btn => btn.addEventListener('click', () => {
@@ -1683,7 +1851,7 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     if (!running) return;
     const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
     const state = step(dt); draw(state, t);
-    if (t - hudT > 150) { updateHud(); hudT = t; }
+    if (t - hudT > 130) { updateHud(); hudT = t; }
     requestAnimationFrame(frame);
   }
   const still = () => { for (let i = 0; i < 120; i++) step(.016); draw(step(.016), 0); updateHud(); };
