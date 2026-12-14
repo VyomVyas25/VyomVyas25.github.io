@@ -1050,14 +1050,11 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
   $$('#links a').forEach(a => a.addEventListener('click', () => {
     links.classList.remove('open'); menu.setAttribute('aria-expanded', 'false');
   }));
+  const sections = $$('main section[id]');
   navLinks.forEach(a => {
     a.addEventListener('mouseenter', () => moveNavPill(a));
     a.addEventListener('mouseleave', () => moveNavPill(navLinks.find(x => x.classList.contains('active')) || null));
   });
-  const spy = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) setActiveSection(e.target.id);
-  }), { rootMargin: '-38% 0px -50% 0px' });
-  $$('main section[id]').forEach(s => spy.observe(s));
   addEventListener('resize', () => moveNavPill(navLinks.find(x => x.classList.contains('active')) || null));
 
   /* copy email with inline + toast feedback */
@@ -1361,6 +1358,15 @@ try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.th
     const vh = innerHeight || 900, vw = innerWidth || 1200;
     const docH = root.scrollHeight - vh;
     prog.style.transform = `scaleX(${docH > 0 ? clamp(scrollY / docH, 0, 1) : 0})`;
+
+    // Deterministic section spy for navbar pill & telemetry rail
+    let curSec = sections[0] ? sections[0].id : 'top';
+    if (docH > 0 && scrollY >= docH - 12 && sections.length) curSec = sections[sections.length - 1].id;
+    else {
+      const triggerY = vh * .42;
+      for (const s of sections) if (s.getBoundingClientRect().top <= triggerY) curSec = s.id;
+    }
+    if (curSec !== activeSecId) setActiveSection(curSec);
 
     // Experience timeline beam + lit milestones
     const tlr = tl.getBoundingClientRect(), mark = vh * .66;
